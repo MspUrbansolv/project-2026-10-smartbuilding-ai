@@ -1,0 +1,19 @@
+# Antigravity Agent Harness ephemeral files
+.harness/sync.log
+.harness/.index.lock
+.harness/reviews/packet-cycle-*.md
+template/
+
+# Secrets & environment files
+.env
+.env.local
+
+# Python virtualenvs & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+

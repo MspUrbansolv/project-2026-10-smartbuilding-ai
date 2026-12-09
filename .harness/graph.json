@@ -1,0 +1,3085 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-08T10:12:20Z",
+  "git_head": "untracked",
+  "file_stats": {
+    "backend/app/__init__.py": {
+      "mtime_ns": 1796722440388805074,
+      "size": 164,
+      "sha256": "6c2087fd63ade16c313c8c3fdc5dc854510bfc8f269dac25c898741eb31bd84e"
+    },
+    "backend/app/config.py": {
+      "mtime_ns": 1796724734696956083,
+      "size": 2038,
+      "sha256": "e50443fc8574323343f19c46199545bd5b6e378ba47af67f9a49fe0fc7a596e1"
+    },
+    "backend/app/dependencies.py": {
+      "mtime_ns": 1796722440980798535,
+      "size": 1945,
+      "sha256": "9adf66fc1ee42df583d7c1fe9dca07d64a36eebc6bc20f16c59b05ae353d545e"
+    },
+    "backend/app/exceptions.py": {
+      "mtime_ns": 1796722442920777114,
+      "size": 640,
+      "sha256": "950028918fd18c9055586e3329b9bc325a6a7dfdeda128630ca4701c61bf1743"
+    },
+    "backend/app/main.py": {
+      "mtime_ns": 1796724278641652466,
+      "size": 4254,
+      "sha256": "47f6a2cfcb12a7d3412addeba5ccb28b54e27078cb186b7c85dca63b5b9c5ae8"
+    },
+    "backend/app/repositories/__init__.py": {
+      "mtime_ns": 1796722443676768767,
+      "size": 312,
+      "sha256": "9b1cb5dddaaafa571803c2d937a7e0c1e7b3528fb727f0dd97cf1d5f050b83f5"
+    },
+    "backend/app/repositories/sensor_repository.py": {
+      "mtime_ns": 1796722444036764793,
+      "size": 4121,
+      "sha256": "a4e7ecd3591e79f0c2d60a77aae383f4d0c4dd289450e9fa440df4efeed9b5d7"
+    },
+    "backend/app/routes/__init__.py": {
+      "mtime_ns": 1796722444336761481,
+      "size": 266,
+      "sha256": "d991bf662713e3d6c24c51a2e2420f671e0c6bb905d32a64ac76d6d6c06be23b"
+    },
+    "backend/app/routes/analytics.py": {
+      "mtime_ns": 1796724278977649010,
+      "size": 2535,
+      "sha256": "8ea9f246a4989b11d96d1529475feeb33b134ac4ac5176248911e5b96717b2a2"
+    },
+    "backend/app/schemas/__init__.py": {
+      "mtime_ns": 1796724104599440692,
+      "size": 412,
+      "sha256": "6d2d7924042e5f2b4d8f1e4df100214ec41e9c726893eb5f765f486b2a6898d4"
+    },
+    "backend/app/schemas/analytics.py": {
+      "mtime_ns": 1796724279829640249,
+      "size": 4604,
+      "sha256": "868a062b00440489388cd6d2d204ee93d4e7cae465ea17f13266a1bda6ad99b2"
+    },
+    "backend/app/services/__init__.py": {
+      "mtime_ns": 1796722446700735389,
+      "size": 400,
+      "sha256": "9861f8ee5b5060b63f453b0134475b1df9401d9e4f70910e1aa015d56335984d"
+    },
+    "backend/app/services/analytics_service.py": {
+      "mtime_ns": 1796724279933639180,
+      "size": 6615,
+      "sha256": "560f3fce14b3bd39aee373c883ba5fcb4f3d7e177d149e2b8b0f1eac7568a7e7"
+    },
+    "backend/app/services/insight_generator.py": {
+      "mtime_ns": 1796724734720955836,
+      "size": 6364,
+      "sha256": "2ac0fded42cf012079f97233c4a0bd54ed2c75455303832ec88caa7916c7c51b"
+    },
+    "model/app/__init__.py": {
+      "mtime_ns": 1796724280101637453,
+      "size": 1610,
+      "sha256": "ae1cbd1dd3057836fecf203b9a82ccdde724ecc9f1439bb7409811bafa90c043"
+    },
+    "model/app/forecaster.py": {
+      "mtime_ns": 1796722448720713099,
+      "size": 3907,
+      "sha256": "651e9c53ace67db3215d265e1337eed7ff9ebb6960a3dd07f133038c6c466dfc"
+    },
+    "model/app/summarizer.py": {
+      "mtime_ns": 1796724280177636671,
+      "size": 4123,
+      "sha256": "d0902d56e98dff96e918c5b806e41491dc123f68934c961963c1a20bb394f723"
+    },
+    "model/app/types.py": {
+      "mtime_ns": 1796724280313635272,
+      "size": 4246,
+      "sha256": "76cda4be8218bbfceee6aa5981eb3e108bffa14cb80f823b367ab4fed75e17cb"
+    },
+    "model/app/validation.py": {
+      "mtime_ns": 1796722532919788477,
+      "size": 7754,
+      "sha256": "0b9f98cd5348107e46afb0e9c05785790b02a3dd6b49b8d5a5adaa49d5b1d240"
+    },
+    "pyproject.toml": {
+      "mtime_ns": 1796722532975787865,
+      "size": 1082,
+      "sha256": "54af99d6a4f3a2045207c2f9c3e0f315a708219d2770a3e4babcc07f308bef1d"
+    },
+    "tests/__init__.py": {
+      "mtime_ns": 1796722533063786903,
+      "size": 87,
+      "sha256": "3fcc65ab15ab125d92fceca3bded954c4eff6b3f11555d7665d346276b38e404"
+    },
+    "tests/test_api.py": {
+      "mtime_ns": 1796724280805630213,
+      "size": 7778,
+      "sha256": "feb721d1424a4a6a50a2583c695132c69122972a6c8a98ab142ecde12ca486ac"
+    },
+    "tests/test_model_analytics.py": {
+      "mtime_ns": 1796724280909629144,
+      "size": 7386,
+      "sha256": "85d28e5982a07866cb552a6aec59640a3a0de68fefc4f87b0ead0bfbea6d7d9c"
+    }
+  },
+  "external_deps": [
+    {
+      "name": "fastapi",
+      "ecosystem": "python",
+      "version": ">=0.115.0",
+      "capabilities": [
+        "dependency-injection",
+        "http-server",
+        "openapi",
+        "routing"
+      ]
+    },
+    {
+      "name": "google-genai",
+      "ecosystem": "python",
+      "version": ">=1.0.0",
+      "capabilities": []
+    },
+    {
+      "name": "httpx",
+      "ecosystem": "python",
+      "version": ">=0.28.0",
+      "capabilities": [
+        "async-http",
+        "http-client"
+      ]
+    },
+    {
+      "name": "mypy",
+      "ecosystem": "python",
+      "version": ">=1.13.0",
+      "capabilities": []
+    },
+    {
+      "name": "numpy",
+      "ecosystem": "python",
+      "version": ">=1.26.0",
+      "capabilities": []
+    },
+    {
+      "name": "pandas",
+      "ecosystem": "python",
+      "version": ">=2.2.0",
+      "capabilities": []
+    },
+    {
+      "name": "pandas-stubs",
+      "ecosystem": "python",
+      "version": ">=2.2.0",
+      "capabilities": []
+    },
+    {
+      "name": "pydantic",
+      "ecosystem": "python",
+      "version": ">=2.9.0",
+      "capabilities": [
+        "env-settings",
+        "schema-validation",
+        "serialization"
+      ]
+    },
+    {
+      "name": "pydantic-settings",
+      "ecosystem": "python",
+      "version": ">=2.6.0",
+      "capabilities": [
+        "configuration",
+        "env-settings"
+      ]
+    },
+    {
+      "name": "pytest",
+      "ecosystem": "python",
+      "version": ">=8.3.0",
+      "capabilities": [
+        "testing"
+      ]
+    },
+    {
+      "name": "ruff",
+      "ecosystem": "python",
+      "version": ">=0.8.0",
+      "capabilities": [
+        "formatting",
+        "linting"
+      ]
+    },
+    {
+      "name": "statsmodels",
+      "ecosystem": "python",
+      "version": ">=0.14.4",
+      "capabilities": []
+    },
+    {
+      "name": "uvicorn",
+      "ecosystem": "python",
+      "version": ">=0.32.0",
+      "capabilities": [
+        "asgi-server"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "backend/app/__init__.py",
+      "kind": "file",
+      "name": "__init__.py",
+      "domain": "backend",
+      "path": "backend/app/__init__.py",
+      "line_range": [
+        1,
+        7
+      ],
+      "exported": true,
+      "signature": "backend/app/__init__.py",
+      "description": "FastAPI application entry package for Smart Building water quality analytics.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/config.py",
+      "kind": "file",
+      "name": "config.py",
+      "domain": "backend",
+      "path": "backend/app/config.py",
+      "line_range": [
+        1,
+        68
+      ],
+      "exported": true,
+      "signature": "backend/app/config.py",
+      "description": "Environment-driven application configuration loaded from .env via pydantic-settings.",
+      "usage": "",
+      "capabilities": [],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/config.py::Settings",
+      "kind": "schema",
+      "name": "Settings",
+      "domain": "backend",
+      "path": "backend/app/config.py",
+      "line_range": [
+        12,
+        57
+      ],
+      "exported": true,
+      "signature": "class Settings(BaseSettings)",
+      "description": "Typed runtime settings loaded from environment variables and .env file.",
+      "usage": "settings = get_settings()",
+      "capabilities": [
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/config.py::get_settings",
+      "kind": "function",
+      "name": "get_settings",
+      "domain": "backend",
+      "path": "backend/app/config.py",
+      "line_range": [
+        60,
+        66
+      ],
+      "exported": true,
+      "signature": "get_settings() -> Settings",
+      "description": "Return the cached Settings singleton loaded from environment and .env.",
+      "usage": "settings = get_settings()",
+      "capabilities": [
+        "caching"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/dependencies.py",
+      "kind": "file",
+      "name": "dependencies.py",
+      "domain": "backend",
+      "path": "backend/app/dependencies.py",
+      "line_range": [
+        1,
+        60
+      ],
+      "exported": true,
+      "signature": "backend/app/dependencies.py",
+      "description": "FastAPI dependency injection providers wiring repositories, Gemini client, and services.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client",
+        "state-management"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/dependencies.py::get_analytics_service",
+      "kind": "function",
+      "name": "get_analytics_service",
+      "domain": "backend",
+      "path": "backend/app/dependencies.py",
+      "line_range": [
+        47,
+        58
+      ],
+      "exported": true,
+      "signature": "get_analytics_service(\n    repository: SensorReadingRepository = Depends(get_sensor_repository),  # noqa: B008\n    insight_generator: InsightGenerator = Depe...",
+      "description": "Provide an AnalyticsService wired with repository and Gemini insight dependencies.",
+      "usage": "Used in route handlers via Depends(get_analytics_service).",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/dependencies.py::get_insight_generator",
+      "kind": "function",
+      "name": "get_insight_generator",
+      "domain": "backend",
+      "path": "backend/app/dependencies.py",
+      "line_range": [
+        32,
+        44
+      ],
+      "exported": true,
+      "signature": "get_insight_generator(\n    settings: Settings = Depends(get_settings),  # noqa: B008\n) -> InsightGenerator",
+      "description": "Provide the Google AI Studio Gemini insight generator configured from .env settings.",
+      "usage": "Used internally via FastAPI Depends(get_insight_generator).",
+      "capabilities": [],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/dependencies.py::get_sensor_repository",
+      "kind": "function",
+      "name": "get_sensor_repository",
+      "domain": "backend",
+      "path": "backend/app/dependencies.py",
+      "line_range": [
+        19,
+        29
+      ],
+      "exported": true,
+      "signature": "get_sensor_repository(\n    settings: Settings = Depends(get_settings),  # noqa: B008\n) -> SensorReadingRepository",
+      "description": "Provide the configured Phase 1 CSV-backed mock sensor reading repository.",
+      "usage": "Used internally via FastAPI Depends(get_sensor_repository).",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/exceptions.py",
+      "kind": "file",
+      "name": "exceptions.py",
+      "domain": "backend",
+      "path": "backend/app/exceptions.py",
+      "line_range": [
+        1,
+        23
+      ],
+      "exported": true,
+      "signature": "backend/app/exceptions.py",
+      "description": "Typed backend domain exceptions mapped by FastAPI centralized error handlers.",
+      "usage": "",
+      "capabilities": [
+        "api-endpoint",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/exceptions.py::InsightGenerationError",
+      "kind": "class",
+      "name": "InsightGenerationError",
+      "domain": "backend",
+      "path": "backend/app/exceptions.py",
+      "line_range": [
+        8,
+        21
+      ],
+      "exported": true,
+      "signature": "class InsightGenerationError(Exception)",
+      "description": "Raised when the Google AI Studio Gemini API is unconfigured, times out, or fails.",
+      "usage": "raise InsightGenerationError(\"Gemini insight service unavailable\")",
+      "capabilities": [
+        "date-time",
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/exceptions.py::InsightGenerationError.__init__",
+      "kind": "function",
+      "name": "InsightGenerationError.__init__",
+      "domain": "backend",
+      "path": "backend/app/exceptions.py",
+      "line_range": [
+        14,
+        21
+      ],
+      "exported": false,
+      "signature": "InsightGenerationError.__init__(\n        self,\n        message: str = \"Unable to generate LLM water quality insights at this time\",\n        details: dict[str...",
+      "description": "",
+      "usage": "",
+      "capabilities": [],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/main.py",
+      "kind": "file",
+      "name": "main.py",
+      "domain": "backend",
+      "path": "backend/app/main.py",
+      "line_range": [
+        1,
+        121
+      ],
+      "exported": true,
+      "signature": "backend/app/main.py",
+      "description": "FastAPI application factory and centralized error envelope handlers.",
+      "usage": "",
+      "capabilities": [
+        "api-endpoint",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/main.py::create_app",
+      "kind": "function",
+      "name": "create_app",
+      "domain": "backend",
+      "path": "backend/app/main.py",
+      "line_range": [
+        22,
+        117
+      ],
+      "exported": true,
+      "signature": "create_app() -> FastAPI",
+      "description": "Create and configure the FastAPI application with routes and error handlers.",
+      "usage": "app = create_app()",
+      "capabilities": [
+        "api-endpoint",
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": true
+    },
+    {
+      "id": "backend/app/repositories/__init__.py",
+      "kind": "file",
+      "name": "__init__.py",
+      "domain": "backend",
+      "path": "backend/app/repositories/__init__.py",
+      "line_range": [
+        1,
+        15
+      ],
+      "exported": true,
+      "signature": "backend/app/repositories/__init__.py",
+      "description": "Exported repository protocols and Phase 1 CSV mock data implementation.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py",
+      "kind": "file",
+      "name": "sensor_repository.py",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        1,
+        121
+      ],
+      "exported": true,
+      "signature": "backend/app/repositories/sensor_repository.py",
+      "description": "Repository protocol and Phase 1 CSV-backed mock sensor data repository.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository",
+      "kind": "class",
+      "name": "CsvMockSensorRepository",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        33,
+        119
+      ],
+      "exported": true,
+      "signature": "class CsvMockSensorRepository",
+      "description": "Phase 1 mock repository loading 1-minute sensor rows from a dedicated CSV file.",
+      "usage": "repo = CsvMockSensorRepository(Path(\"data/mock_sensor_readings.csv\"), scenario=\"healthy\")",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.__init__",
+      "kind": "function",
+      "name": "CsvMockSensorRepository.__init__",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        39,
+        46
+      ],
+      "exported": false,
+      "signature": "CsvMockSensorRepository.__init__(\n        self,\n        csv_path: str | Path,\n        scenario: MockScenario = \"healthy\",\n    ) -> None",
+      "description": "",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository._load_rows",
+      "kind": "function",
+      "name": "CsvMockSensorRepository._load_rows",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        48,
+        71
+      ],
+      "exported": false,
+      "signature": "CsvMockSensorRepository._load_rows(self) -> list[tuple[int, dict[SensorParameter, float]]]",
+      "description": "Lazily load and cache (offset_minutes, values) rows from the configured CSV file.",
+      "usage": "",
+      "capabilities": [
+        "caching",
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.fetch_readings",
+      "kind": "function",
+      "name": "CsvMockSensorRepository.fetch_readings",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        73,
+        119
+      ],
+      "exported": true,
+      "signature": "CsvMockSensorRepository.fetch_readings(\n        self,\n        start_time: datetime,\n        end_time: datetime,\n    ) -> dict[SensorParameter, list[SensorRea...",
+      "description": "Return mock sensor readings anchored to end_time within [start_time, end_time].",
+      "usage": "data = repo.fetch_readings(ref_time - timedelta(minutes=180), ref_time)",
+      "capabilities": [
+        "database",
+        "date-time",
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::SensorReadingRepository",
+      "kind": "class",
+      "name": "SensorReadingRepository",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        15,
+        30
+      ],
+      "exported": true,
+      "signature": "class SensorReadingRepository(Protocol)",
+      "description": "Protocol abstracting historical sensor queries for swappable Phase 1/Phase 2 backends.",
+      "usage": "readings = repo.fetch_readings(start_time=start_dt, end_time=end_dt)",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::SensorReadingRepository.fetch_readings",
+      "kind": "function",
+      "name": "SensorReadingRepository.fetch_readings",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        21,
+        30
+      ],
+      "exported": true,
+      "signature": "SensorReadingRepository.fetch_readings(\n        self,\n        start_time: datetime,\n        end_time: datetime,\n    ) -> dict[SensorParameter, list[SensorRea...",
+      "description": "Fetch historical pH, TDS, and turbidity readings within [start_time, end_time].",
+      "usage": "readings = repo.fetch_readings(start_dt, end_dt)",
+      "capabilities": [
+        "database",
+        "date-time",
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/routes/__init__.py",
+      "kind": "file",
+      "name": "__init__.py",
+      "domain": "backend",
+      "path": "backend/app/routes/__init__.py",
+      "line_range": [
+        1,
+        12
+      ],
+      "exported": true,
+      "signature": "backend/app/routes/__init__.py",
+      "description": "Exported FastAPI routers for the Smart Building analytics backend.",
+      "usage": "",
+      "capabilities": [
+        "api-endpoint",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/routes/analytics.py",
+      "kind": "file",
+      "name": "analytics.py",
+      "domain": "backend",
+      "path": "backend/app/routes/analytics.py",
+      "line_range": [
+        1,
+        85
+      ],
+      "exported": true,
+      "signature": "backend/app/routes/analytics.py",
+      "description": "Thin FastAPI route handlers for health, forecasting, and Gemini sensor insights.",
+      "usage": "",
+      "capabilities": [
+        "api-endpoint",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/routes/analytics.py::create_forecast",
+      "kind": "endpoint",
+      "name": "create_forecast",
+      "domain": "backend",
+      "path": "backend/app/routes/analytics.py",
+      "line_range": [
+        49,
+        63
+      ],
+      "exported": true,
+      "signature": "create_forecast(\n    payload: ForecastRequest,\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> ForecastResponse",
+      "description": "Forecast pH, TDS, and turbidity at reference_time + horizon_minutes (Phase 1: public).",
+      "usage": "POST /api/v1/forecast with {\"horizon_minutes\": 60}",
+      "capabilities": [
+        "api-endpoint",
+        "date-time"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/routes/analytics.py::create_insights",
+      "kind": "endpoint",
+      "name": "create_insights",
+      "domain": "backend",
+      "path": "backend/app/routes/analytics.py",
+      "line_range": [
+        66,
+        83
+      ],
+      "exported": true,
+      "signature": "create_insights(\n    payload: InsightRequest,\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> InsightResponse",
+      "description": "Return 3-paragraph Gemini insights for current_day or hour_range using available data.",
+      "usage": "POST /api/v1/insights with {\"mode\": \"hour_range\", \"start_hour\": 8, \"end_hour\": 12}",
+      "capabilities": [
+        "api-endpoint"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/routes/analytics.py::get_recent_readings",
+      "kind": "endpoint",
+      "name": "get_recent_readings",
+      "domain": "backend",
+      "path": "backend/app/routes/analytics.py",
+      "line_range": [
+        34,
+        46
+      ],
+      "exported": true,
+      "signature": "get_recent_readings(\n    minutes: int = Query(default=60, ge=5, le=1080),\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> ...",
+      "description": "Return recent pH, TDS, and turbidity readings for the temporary monitor dashboard.",
+      "usage": "GET /api/v1/readings/recent?minutes=60",
+      "capabilities": [
+        "api-endpoint"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/routes/analytics.py::health_check",
+      "kind": "endpoint",
+      "name": "health_check",
+      "domain": "backend",
+      "path": "backend/app/routes/analytics.py",
+      "line_range": [
+        21,
+        31
+      ],
+      "exported": true,
+      "signature": "health_check() -> HealthResponse",
+      "description": "Return service liveness status for health probes.",
+      "usage": "GET /api/v1/health",
+      "capabilities": [
+        "api-endpoint"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/__init__.py",
+      "kind": "file",
+      "name": "__init__.py",
+      "domain": "backend",
+      "path": "backend/app/schemas/__init__.py",
+      "line_range": [
+        1,
+        23
+      ],
+      "exported": true,
+      "signature": "backend/app/schemas/__init__.py",
+      "description": "Exported Pydantic v2 API contract schemas.",
+      "usage": "",
+      "capabilities": [
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py",
+      "kind": "file",
+      "name": "analytics.py",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        1,
+        149
+      ],
+      "exported": true,
+      "signature": "backend/app/schemas/analytics.py",
+      "description": "Pydantic v2 request, response, and error envelope DTOs for the analytics API.",
+      "usage": "",
+      "capabilities": [
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::ErrorResponse",
+      "kind": "schema",
+      "name": "ErrorResponse",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        138,
+        148
+      ],
+      "exported": true,
+      "signature": "class ErrorResponse(BaseModel)",
+      "description": "Unified non-2xx API error envelope matching .harness/infra/contracts.md.",
+      "usage": "ErrorResponse(code=\"VALIDATION_ERROR\", message=\"Invalid horizon_minutes\")",
+      "capabilities": [
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::ForecastRequest",
+      "kind": "schema",
+      "name": "ForecastRequest",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        29,
+        42
+      ],
+      "exported": true,
+      "signature": "class ForecastRequest(BaseModel)",
+      "description": "Strict request payload specifying forecast horizon in minutes (5 to 360).",
+      "usage": "ForecastRequest(horizon_minutes=60)",
+      "capabilities": [
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::ForecastResponse",
+      "kind": "schema",
+      "name": "ForecastResponse",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        103,
+        115
+      ],
+      "exported": true,
+      "signature": "class ForecastResponse(BaseModel)",
+      "description": "Forecast response containing single target-time predictions for pH, TDS, and turbidity.",
+      "usage": "ForecastResponse(horizon_minutes=60, reference_time=..., target_timestamp=..., ...)",
+      "capabilities": [
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::HealthResponse",
+      "kind": "schema",
+      "name": "HealthResponse",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        18,
+        26
+      ],
+      "exported": true,
+      "signature": "class HealthResponse(BaseModel)",
+      "description": "Health check response payload confirming API liveness.",
+      "usage": "HealthResponse(status=\"ok\")",
+      "capabilities": [
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::InsightRequest",
+      "kind": "schema",
+      "name": "InsightRequest",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        45,
+        83
+      ],
+      "exported": true,
+      "signature": "class InsightRequest(BaseModel)",
+      "description": "Strict request payload for historical Gemini insights (current day or hourly range).",
+      "usage": "InsightRequest(mode=\"hour_range\", start_hour=8, end_hour=12)",
+      "capabilities": [
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::InsightRequest.validate_hour_window",
+      "kind": "function",
+      "name": "InsightRequest.validate_hour_window",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        70,
+        83
+      ],
+      "exported": true,
+      "signature": "InsightRequest.validate_hour_window(self) -> InsightRequest",
+      "description": "Ensure hour_range specifies start_hour < end_hour and current_day omits hours.",
+      "usage": "Called automatically by Pydantic during InsightRequest validation.",
+      "capabilities": [
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::InsightResponse",
+      "kind": "schema",
+      "name": "InsightResponse",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        118,
+        135
+      ],
+      "exported": true,
+      "signature": "class InsightResponse(BaseModel)",
+      "description": "Historical Gemini natural-language insight response per sensor using available data.",
+      "usage": "InsightResponse(mode=\"current_day\", window_start=..., window_end=..., ...)",
+      "capabilities": [
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::SensorInsights",
+      "kind": "schema",
+      "name": "SensorInsights",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        86,
+        100
+      ],
+      "exported": true,
+      "signature": "class SensorInsights(BaseModel)",
+      "description": "Per-sensor natural-language insight paragraphs returned by Gemini API.",
+      "usage": "SensorInsights(ph=\"...\", tds=\"...\", turbidity=\"...\")",
+      "capabilities": [
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/__init__.py",
+      "kind": "file",
+      "name": "__init__.py",
+      "domain": "backend",
+      "path": "backend/app/services/__init__.py",
+      "line_range": [
+        1,
+        17
+      ],
+      "exported": true,
+      "signature": "backend/app/services/__init__.py",
+      "description": "Exported analytics orchestration and Gemini insight services.",
+      "usage": "",
+      "capabilities": [],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py",
+      "kind": "file",
+      "name": "analytics_service.py",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        1,
+        178
+      ],
+      "exported": true,
+      "signature": "backend/app/services/analytics_service.py",
+      "description": "Orchestration service for fetch-first validation, forecasting, and Gemini insights.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py::AnalyticsService",
+      "kind": "class",
+      "name": "AnalyticsService",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        32,
+        176
+      ],
+      "exported": true,
+      "signature": "class AnalyticsService",
+      "description": "Coordinates repository fetches, model validation/forecasting, and Gemini insights.",
+      "usage": "service = AnalyticsService(repository=repo, insight_generator=gemini_gen)",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py::AnalyticsService.__init__",
+      "kind": "function",
+      "name": "AnalyticsService.__init__",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        38,
+        46
+      ],
+      "exported": false,
+      "signature": "AnalyticsService.__init__(\n        self,\n        repository: SensorReadingRepository,\n        insight_generator: InsightGenerator | None = None,\n        cloc...",
+      "description": "",
+      "usage": "",
+      "capabilities": [],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py::AnalyticsService._fetch_validate_and_forecast",
+      "kind": "function",
+      "name": "AnalyticsService._fetch_validate_and_forecast",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        48,
+        80
+      ],
+      "exported": false,
+      "signature": "AnalyticsService._fetch_validate_and_forecast(\n        self,\n        horizon_minutes: int,\n    ) -> tuple[\n        datetime,\n        datetime,\n        dateti...",
+      "description": "Run fetch-first lookup, continuity validation, and Damped Holt's forecasting.",
+      "usage": "",
+      "capabilities": [
+        "date-time",
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py::AnalyticsService.generate_forecast",
+      "kind": "function",
+      "name": "AnalyticsService.generate_forecast",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        109,
+        123
+      ],
+      "exported": true,
+      "signature": "AnalyticsService.generate_forecast(self, horizon_minutes: int) -> ForecastResponse",
+      "description": "Fetch sensor history, validate continuity, and return target-time forecasts.",
+      "usage": "response = service.generate_forecast(horizon_minutes=60)",
+      "capabilities": [
+        "date-time",
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "kind": "function",
+      "name": "AnalyticsService.generate_insights",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        125,
+        176
+      ],
+      "exported": true,
+      "signature": "AnalyticsService.generate_insights(self, request: InsightRequest) -> InsightResponse",
+      "description": "Fetch historical data for current_day or hour_range and gather Gemini insights. Uses whatever valid data is available in the window without failing on gaps.",
+      "usage": "response = service.generate_insights(InsightRequest(mode=\"current_day\"))",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py::AnalyticsService.get_recent_readings",
+      "kind": "function",
+      "name": "AnalyticsService.get_recent_readings",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        82,
+        107
+      ],
+      "exported": true,
+      "signature": "AnalyticsService.get_recent_readings(\n        self,\n        minutes: int = 60,\n    ) -> dict[str, object]",
+      "description": "Fetch recent raw readings for temporary dashboard monitoring.",
+      "usage": "recent = service.get_recent_readings(minutes=60)",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/analytics_service.py::_default_utc_now",
+      "kind": "function",
+      "name": "_default_utc_now",
+      "domain": "backend",
+      "path": "backend/app/services/analytics_service.py",
+      "line_range": [
+        27,
+        29
+      ],
+      "exported": false,
+      "signature": "_default_utc_now() -> datetime",
+      "description": "Return current timezone-aware UTC timestamp.",
+      "usage": "",
+      "capabilities": [
+        "date-time"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/insight_generator.py",
+      "kind": "file",
+      "name": "insight_generator.py",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        1,
+        170
+      ],
+      "exported": true,
+      "signature": "backend/app/services/insight_generator.py",
+      "description": "Insight generator protocol and Google AI Studio Gemini API client implementation.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/insight_generator.py::GeminiInsightGenerator",
+      "kind": "class",
+      "name": "GeminiInsightGenerator",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        54,
+        168
+      ],
+      "exported": true,
+      "signature": "class GeminiInsightGenerator",
+      "description": "Google AI Studio Gemini API insight generator grounded strictly in computed stats.",
+      "usage": "gen = GeminiInsightGenerator(api_key=settings.gemini_api_key.get_secret_value())",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/insight_generator.py::GeminiInsightGenerator.__init__",
+      "kind": "function",
+      "name": "GeminiInsightGenerator.__init__",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        60,
+        70
+      ],
+      "exported": false,
+      "signature": "GeminiInsightGenerator.__init__(\n        self,\n        api_key: str,\n        model: str = \"gemini-3.5-flash-lite\",\n        timeout_seconds: float = 15.0,\n   ...",
+      "description": "",
+      "usage": "",
+      "capabilities": [],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/insight_generator.py::GeminiInsightGenerator._build_prompt",
+      "kind": "function",
+      "name": "GeminiInsightGenerator._build_prompt",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        72,
+        104
+      ],
+      "exported": false,
+      "signature": "GeminiInsightGenerator._build_prompt(\n        self,\n        contexts: Mapping[SensorParameter, SensorInsightContext],\n        window_start: datetime,\n       ...",
+      "description": "Build a compact grounded prompt containing only deterministic historical summaries.",
+      "usage": "",
+      "capabilities": [],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/insight_generator.py::GeminiInsightGenerator.generate_insights",
+      "kind": "function",
+      "name": "GeminiInsightGenerator.generate_insights",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        106,
+        168
+      ],
+      "exported": true,
+      "signature": "GeminiInsightGenerator.generate_insights(\n        self,\n        contexts: Mapping[SensorParameter, SensorInsightContext],\n        window_start: datetime,\n   ...",
+      "description": "Call Google AI Studio Gemini API with structured JSON output for all 3 sensors.",
+      "usage": "sensor_insights = generator.generate_insights(contexts, start_dt, end_dt)",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": true
+    },
+    {
+      "id": "backend/app/services/insight_generator.py::InsightGenerator",
+      "kind": "class",
+      "name": "InsightGenerator",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        21,
+        37
+      ],
+      "exported": true,
+      "signature": "class InsightGenerator(Protocol)",
+      "description": "Protocol for generating per-sensor natural-language insights from computed summaries.",
+      "usage": "insights = generator.generate_insights(contexts, ref_time, target_time)",
+      "capabilities": [],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/insight_generator.py::InsightGenerator.generate_insights",
+      "kind": "function",
+      "name": "InsightGenerator.generate_insights",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        27,
+        37
+      ],
+      "exported": true,
+      "signature": "InsightGenerator.generate_insights(\n        self,\n        contexts: Mapping[SensorParameter, SensorInsightContext],\n        window_start: datetime,\n        w...",
+      "description": "Produce one natural-language insight paragraph each for pH, TDS, and turbidity.",
+      "usage": "sensor_insights = generator.generate_insights(contexts, start_dt, end_dt)",
+      "capabilities": [],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/services/insight_generator.py::format_insight_paragraphs",
+      "kind": "function",
+      "name": "format_insight_paragraphs",
+      "domain": "backend",
+      "path": "backend/app/services/insight_generator.py",
+      "line_range": [
+        40,
+        51
+      ],
+      "exported": true,
+      "signature": "format_insight_paragraphs(sensor_insights: SensorInsights) -> str",
+      "description": "Join pH, TDS, and turbidity natural-language paragraphs with a blank line separator.",
+      "usage": "text = format_insight_paragraphs(sensor_insights)",
+      "capabilities": [],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/__init__.py",
+      "kind": "file",
+      "name": "__init__.py",
+      "domain": "model",
+      "path": "model/app/__init__.py",
+      "line_range": [
+        1,
+        61
+      ],
+      "exported": true,
+      "signature": "model/app/__init__.py",
+      "description": "Barrel exports for the pure water-quality forecasting and summary domain engine.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/forecaster.py",
+      "kind": "file",
+      "name": "forecaster.py",
+      "domain": "model",
+      "path": "model/app/forecaster.py",
+      "line_range": [
+        1,
+        119
+      ],
+      "exported": true,
+      "signature": "model/app/forecaster.py",
+      "description": "Damped Holt's linear trend forecasting for pH, TDS, and turbidity time series.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/forecaster.py::_safe_float",
+      "kind": "function",
+      "name": "_safe_float",
+      "domain": "model",
+      "path": "model/app/forecaster.py",
+      "line_range": [
+        36,
+        42
+      ],
+      "exported": false,
+      "signature": "_safe_float(val: object, default: float) -> float",
+      "description": "Convert a statsmodels parameter scalar to a finite Python float.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/forecaster.py::clamp_value",
+      "kind": "function",
+      "name": "clamp_value",
+      "domain": "model",
+      "path": "model/app/forecaster.py",
+      "line_range": [
+        24,
+        33
+      ],
+      "exported": true,
+      "signature": "clamp_value(parameter: SensorParameter, value: float) -> float",
+      "description": "Clamp a predicted sensor value to its valid physical bounds.",
+      "usage": "safe_ph = clamp_value(\"ph\", 14.3)  # returns 14.0",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/forecaster.py::forecast_all_parameters",
+      "kind": "function",
+      "name": "forecast_all_parameters",
+      "domain": "model",
+      "path": "model/app/forecaster.py",
+      "line_range": [
+        100,
+        117
+      ],
+      "exported": true,
+      "signature": "forecast_all_parameters(\n    aligned_series: Mapping[SensorParameter, pd.Series],\n    horizon_minutes: int,\n    lookback_minutes: int,\n) -> dict[SensorParame...",
+      "description": "Run Damped Holt's forecasting across pH, TDS, and turbidity for the target horizon.",
+      "usage": "preds = forecast_all_parameters(aligned, horizon_minutes=60, lookback_minutes=180)",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/forecaster.py::forecast_parameter",
+      "kind": "function",
+      "name": "forecast_parameter",
+      "domain": "model",
+      "path": "model/app/forecaster.py",
+      "line_range": [
+        45,
+        97
+      ],
+      "exported": true,
+      "signature": "forecast_parameter(\n    parameter: SensorParameter,\n    series: pd.Series,\n    horizon_minutes: int,\n    lookback_minutes: int,\n) -> ParameterForecast",
+      "description": "Fit Damped Holt's linear trend on a 1-minute series and predict at +horizon_minutes.",
+      "usage": "pred = forecast_parameter(\"ph\", aligned_ph, horizon_minutes=60, lookback_minutes=180)",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/summarizer.py",
+      "kind": "file",
+      "name": "summarizer.py",
+      "domain": "model",
+      "path": "model/app/summarizer.py",
+      "line_range": [
+        1,
+        129
+      ],
+      "exported": true,
+      "signature": "model/app/summarizer.py",
+      "description": "Deterministic historical summary builders for LLM water-quality insight generation.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/summarizer.py::_is_valid_value",
+      "kind": "function",
+      "name": "_is_valid_value",
+      "domain": "model",
+      "path": "model/app/summarizer.py",
+      "line_range": [
+        30,
+        37
+      ],
+      "exported": false,
+      "signature": "_is_valid_value(parameter: SensorParameter, value: float) -> bool",
+      "description": "Return True when value is finite and within physical sensor bounds.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/summarizer.py::build_all_historical_insight_contexts",
+      "kind": "function",
+      "name": "build_all_historical_insight_contexts",
+      "domain": "model",
+      "path": "model/app/summarizer.py",
+      "line_range": [
+        111,
+        128
+      ],
+      "exported": true,
+      "signature": "build_all_historical_insight_contexts(\n    readings_by_param: Mapping[SensorParameter, Sequence[SensorReading]],\n    window_start: datetime,\n    window_end: ...",
+      "description": "Build compact historical summaries across pH, TDS, and turbidity using available data.",
+      "usage": "contexts = build_all_historical_insight_contexts(raw_readings, start_dt, end_dt)",
+      "capabilities": [
+        "database",
+        "state-management"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/summarizer.py::build_historical_insight_context",
+      "kind": "function",
+      "name": "build_historical_insight_context",
+      "domain": "model",
+      "path": "model/app/summarizer.py",
+      "line_range": [
+        40,
+        108
+      ],
+      "exported": true,
+      "signature": "build_historical_insight_context(\n    parameter: SensorParameter,\n    readings: Sequence[SensorReading],\n    window_start: datetime,\n    window_end: datetime...",
+      "description": "Compute a compact historical summary for one sensor using whatever valid data is available.",
+      "usage": "ctx = build_historical_insight_context(\"ph\", readings, start_dt, end_dt)",
+      "capabilities": [
+        "database",
+        "state-management"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py",
+      "kind": "file",
+      "name": "types.py",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        1,
+        140
+      ],
+      "exported": true,
+      "signature": "model/app/types.py",
+      "description": "Core domain models, constants, and exceptions for water quality analytics.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::HoltModelParams",
+      "kind": "schema",
+      "name": "HoltModelParams",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        90,
+        100
+      ],
+      "exported": true,
+      "signature": "class HoltModelParams(BaseModel)",
+      "description": "Fitted smoothing parameters from Damped Holt's linear trend model.",
+      "usage": "HoltModelParams(alpha=0.4, beta=0.1, phi=0.9)",
+      "capabilities": [
+        "database",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::InsufficientOrDisconnectedDataError",
+      "kind": "class",
+      "name": "InsufficientOrDisconnectedDataError",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        39,
+        52
+      ],
+      "exported": true,
+      "signature": "class InsufficientOrDisconnectedDataError(Exception)",
+      "description": "Domain error raised when sensor history is sparse, invalid, or disconnected mid-window.",
+      "usage": "raise InsufficientOrDisconnectedDataError(details={\"failed_parameters\": {\"ph\": \"gap\"}})",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::InsufficientOrDisconnectedDataError.__init__",
+      "kind": "function",
+      "name": "InsufficientOrDisconnectedDataError.__init__",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        45,
+        52
+      ],
+      "exported": false,
+      "signature": "InsufficientOrDisconnectedDataError.__init__(\n        self,\n        message: str = DATA_ERROR_MESSAGE,\n        details: dict[str, Any] | None = None,\n    ) -...",
+      "description": "",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::ParameterForecast",
+      "kind": "schema",
+      "name": "ParameterForecast",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        103,
+        116
+      ],
+      "exported": true,
+      "signature": "class ParameterForecast(BaseModel)",
+      "description": "Single target-time forecast output for one water quality parameter.",
+      "usage": "ParameterForecast(parameter=\"ph\", unit=\"pH\", predicted_value=7.02, ...)",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::SensorInsightContext",
+      "kind": "schema",
+      "name": "SensorInsightContext",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        119,
+        138
+      ],
+      "exported": true,
+      "signature": "class SensorInsightContext(BaseModel)",
+      "description": "Compact deterministic historical summary per sensor sent to the LLM insight generator.",
+      "usage": "SensorInsightContext(parameter=\"ph\", unit=\"pH\", sample_count=60, ...)",
+      "capabilities": [
+        "database",
+        "schema-validation",
+        "state-management"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::SensorReading",
+      "kind": "schema",
+      "name": "SensorReading",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        55,
+        87
+      ],
+      "exported": true,
+      "signature": "class SensorReading(BaseModel)",
+      "description": "Single timestamped water quality sensor observation normalized to UTC.",
+      "usage": "SensorReading(parameter=\"ph\", value=7.1, recorded_at=datetime.now(UTC))",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::SensorReading.ensure_finite_value",
+      "kind": "function",
+      "name": "SensorReading.ensure_finite_value",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        78,
+        87
+      ],
+      "exported": true,
+      "signature": "SensorReading.ensure_finite_value(cls, val: float) -> float",
+      "description": "Reject NaN or infinite sensor readings at domain ingestion.",
+      "usage": "Called automatically by Pydantic when instantiating SensorReading.",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/types.py::SensorReading.ensure_utc_timezone",
+      "kind": "function",
+      "name": "SensorReading.ensure_utc_timezone",
+      "domain": "model",
+      "path": "model/app/types.py",
+      "line_range": [
+        67,
+        76
+      ],
+      "exported": true,
+      "signature": "SensorReading.ensure_utc_timezone(cls, dt: datetime) -> datetime",
+      "description": "Validate that timestamps are timezone-aware and normalize them to UTC.",
+      "usage": "Called automatically by Pydantic when instantiating SensorReading.",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/validation.py",
+      "kind": "file",
+      "name": "validation.py",
+      "domain": "model",
+      "path": "model/app/validation.py",
+      "line_range": [
+        1,
+        220
+      ],
+      "exported": true,
+      "signature": "model/app/validation.py",
+      "description": "Time-window calculations and continuity validation for water quality sensor series.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/validation.py::_check_physical_bounds",
+      "kind": "function",
+      "name": "_check_physical_bounds",
+      "domain": "model",
+      "path": "model/app/validation.py",
+      "line_range": [
+        54,
+        61
+      ],
+      "exported": false,
+      "signature": "_check_physical_bounds(parameter: SensorParameter, value: float) -> bool",
+      "description": "Return True when value is finite and within physical sensor bounds.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/validation.py::ceil_to_minute",
+      "kind": "function",
+      "name": "ceil_to_minute",
+      "domain": "model",
+      "path": "model/app/validation.py",
+      "line_range": [
+        28,
+        39
+      ],
+      "exported": true,
+      "signature": "ceil_to_minute(dt: datetime) -> datetime",
+      "description": "Ceil a timezone-aware datetime to the nearest integer minute in UTC.",
+      "usage": "ref = ceil_to_minute(datetime.now(UTC))",
+      "capabilities": [
+        "database",
+        "date-time"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/validation.py::compute_lookback_minutes",
+      "kind": "function",
+      "name": "compute_lookback_minutes",
+      "domain": "model",
+      "path": "model/app/validation.py",
+      "line_range": [
+        42,
+        51
+      ],
+      "exported": true,
+      "signature": "compute_lookback_minutes(horizon_minutes: int) -> int",
+      "description": "Compute the strict 3x lookback window in minutes for a validated forecast horizon.",
+      "usage": "lookback = compute_lookback_minutes(60)  # returns 180",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/validation.py::validate_all_parameters",
+      "kind": "function",
+      "name": "validate_all_parameters",
+      "domain": "model",
+      "path": "model/app/validation.py",
+      "line_range": [
+        183,
+        218
+      ],
+      "exported": true,
+      "signature": "validate_all_parameters(\n    readings_by_param: Mapping[SensorParameter, Sequence[SensorReading]],\n    reference_time: datetime,\n    lookback_minutes: int,\n ...",
+      "description": "Validate all three water quality parameters and fail fast if any is invalid or disconnected.",
+      "usage": "aligned = validate_all_parameters(readings_map, ref_time, 180)",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "model/app/validation.py::validate_and_align_series",
+      "kind": "function",
+      "name": "validate_and_align_series",
+      "domain": "model",
+      "path": "model/app/validation.py",
+      "line_range": [
+        64,
+        180
+      ],
+      "exported": true,
+      "signature": "validate_and_align_series(\n    parameter: SensorParameter,\n    readings: Sequence[SensorReading],\n    reference_time: datetime,\n    lookback_minutes: int,\n  ...",
+      "description": "Validate sufficiency, physical bounds, and continuity, then align to a 1-minute series.",
+      "usage": "series = validate_and_align_series(\"ph\", readings, ref_time, 180)",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/__init__.py",
+      "kind": "file",
+      "name": "__init__.py",
+      "domain": "tests",
+      "path": "tests/__init__.py",
+      "line_range": [
+        1,
+        3
+      ],
+      "exported": true,
+      "signature": "tests/__init__.py",
+      "description": "Unit and API integration test suite for Smart Building water quality analytics.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py",
+      "kind": "file",
+      "name": "test_api.py",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        1,
+        183
+      ],
+      "exported": true,
+      "signature": "tests/test_api.py",
+      "description": "API integration tests for health, Damped Holt's forecast, and Gemini insight endpoints.",
+      "usage": "",
+      "capabilities": [
+        "api-endpoint",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::StubInsightGenerator",
+      "kind": "class",
+      "name": "StubInsightGenerator",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        24,
+        54
+      ],
+      "exported": true,
+      "signature": "class StubInsightGenerator",
+      "description": "Deterministic offline test double for InsightGenerator.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::StubInsightGenerator.__init__",
+      "kind": "function",
+      "name": "StubInsightGenerator.__init__",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        27,
+        29
+      ],
+      "exported": false,
+      "signature": "StubInsightGenerator.__init__(self) -> None",
+      "description": "",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::StubInsightGenerator.generate_insights",
+      "kind": "function",
+      "name": "StubInsightGenerator.generate_insights",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        31,
+        54
+      ],
+      "exported": true,
+      "signature": "StubInsightGenerator.generate_insights(\n        self,\n        contexts: Mapping[SensorParameter, SensorInsightContext],\n        window_start: datetime,\n     ...",
+      "description": "Return deterministic 3-paragraph insights without calling the network.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::_build_client",
+      "kind": "function",
+      "name": "_build_client",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        57,
+        70
+      ],
+      "exported": false,
+      "signature": "_build_client(\n    scenario: MockScenario = \"healthy\",\n    insight_generator: InsightGenerator | None = None,\n) -> TestClient",
+      "description": "Build a FastAPI TestClient wired with deterministic clock and mock repository.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_create_forecast_rejects_invalid_horizon_and_extra_fields",
+      "kind": "function",
+      "name": "test_create_forecast_rejects_invalid_horizon_and_extra_fields",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        100,
+        112
+      ],
+      "exported": true,
+      "signature": "test_create_forecast_rejects_invalid_horizon_and_extra_fields() -> None",
+      "description": "Verify horizons outside [5, 360] and forbidden extra fields return 422 VALIDATION_ERROR.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_create_forecast_returns_exact_error_when_disconnected_or_sparse",
+      "kind": "function",
+      "name": "test_create_forecast_returns_exact_error_when_disconnected_or_sparse",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        115,
+        124
+      ],
+      "exported": true,
+      "signature": "test_create_forecast_returns_exact_error_when_disconnected_or_sparse() -> None",
+      "description": "Verify disconnected and sparse mock scenarios return 422 'Not enough data / disconnected'.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_create_forecast_success_across_min_mid_and_max_horizons",
+      "kind": "function",
+      "name": "test_create_forecast_success_across_min_mid_and_max_horizons",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        81,
+        97
+      ],
+      "exported": true,
+      "signature": "test_create_forecast_success_across_min_mid_and_max_horizons() -> None",
+      "description": "Verify POST /api/v1/forecast supports 5, 60, and 360 min using the dedicated CSV file.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_create_insights_current_day_and_hour_range",
+      "kind": "function",
+      "name": "test_create_insights_current_day_and_hour_range",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        127,
+        145
+      ],
+      "exported": true,
+      "signature": "test_create_insights_current_day_and_hour_range() -> None",
+      "description": "Verify POST /api/v1/insights supports current_day and hour_range with 3 paragraphs.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_create_insights_rejects_invalid_hour_range",
+      "kind": "function",
+      "name": "test_create_insights_rejects_invalid_hour_range",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        159,
+        170
+      ],
+      "exported": true,
+      "signature": "test_create_insights_rejects_invalid_hour_range() -> None",
+      "description": "Verify invalid hour_range combinations return 422 VALIDATION_ERROR.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_create_insights_returns_503_when_gemini_api_key_missing",
+      "kind": "function",
+      "name": "test_create_insights_returns_503_when_gemini_api_key_missing",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        173,
+        182
+      ],
+      "exported": true,
+      "signature": "test_create_insights_returns_503_when_gemini_api_key_missing() -> None",
+      "description": "Verify missing GEMINI_API_KEY yields HTTP 503 LLM_INSIGHT_UNAVAILABLE safely.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_create_insights_uses_available_data_when_sparse_or_disconnected",
+      "kind": "function",
+      "name": "test_create_insights_uses_available_data_when_sparse_or_disconnected",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        148,
+        156
+      ],
+      "exported": true,
+      "signature": "test_create_insights_uses_available_data_when_sparse_or_disconnected() -> None",
+      "description": "Verify POST /api/v1/insights still succeeds using available data when sparse/disconnected.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_health_check_returns_ok",
+      "kind": "function",
+      "name": "test_health_check_returns_ok",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        73,
+        78
+      ],
+      "exported": true,
+      "signature": "test_health_check_returns_ok() -> None",
+      "description": "Verify GET /api/v1/health returns HTTP 200 with status ok.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py",
+      "kind": "file",
+      "name": "test_model_analytics.py",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        1,
+        172
+      ],
+      "exported": true,
+      "signature": "tests/test_model_analytics.py",
+      "description": "Unit tests for model/app lookback rules, continuity checks, Holt's forecasting, and summary.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::_make_series",
+      "kind": "function",
+      "name": "_make_series",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        24,
+        45
+      ],
+      "exported": false,
+      "signature": "_make_series(\n    parameter: SensorParameter,\n    reference_time: datetime,\n    lookback_minutes: int,\n    start_val: float,\n    step_delta: float,\n    skip_...",
+      "description": "Generate synthetic 1-minute readings covering [reference_time - lookback, reference_time].",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_ceil_to_minute_keeps_exact_minute_and_converts_tz",
+      "kind": "function",
+      "name": "test_ceil_to_minute_keeps_exact_minute_and_converts_tz",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        54,
+        58
+      ],
+      "exported": true,
+      "signature": "test_ceil_to_minute_keeps_exact_minute_and_converts_tz() -> None",
+      "description": "Verify exact minute boundaries stay unchanged and non-UTC offsets normalize to UTC.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_ceil_to_minute_rejects_naive_datetime",
+      "kind": "function",
+      "name": "test_ceil_to_minute_rejects_naive_datetime",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        61,
+        64
+      ],
+      "exported": true,
+      "signature": "test_ceil_to_minute_rejects_naive_datetime() -> None",
+      "description": "Verify timezone-naive timestamps raise ValueError.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_ceil_to_minute_rounds_up_partial_seconds",
+      "kind": "function",
+      "name": "test_ceil_to_minute_rounds_up_partial_seconds",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        48,
+        51
+      ],
+      "exported": true,
+      "signature": "test_ceil_to_minute_rounds_up_partial_seconds() -> None",
+      "description": "Verify non-zero seconds/microseconds ceil to the next UTC minute.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_clamp_value_respects_physical_bounds",
+      "kind": "function",
+      "name": "test_clamp_value_respects_physical_bounds",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        166,
+        171
+      ],
+      "exported": true,
+      "signature": "test_clamp_value_respects_physical_bounds() -> None",
+      "description": "Verify clamping enforces pH in [0, 14] and non-negative TDS/turbidity.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_compute_lookback_minutes_rejects_out_of_bounds",
+      "kind": "function",
+      "name": "test_compute_lookback_minutes_rejects_out_of_bounds",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        76,
+        80
+      ],
+      "exported": true,
+      "signature": "test_compute_lookback_minutes_rejects_out_of_bounds(invalid_horizon: int) -> None",
+      "description": "Verify horizons below 5 or above 360 raise ValueError.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_compute_lookback_minutes_strict_3x",
+      "kind": "function",
+      "name": "test_compute_lookback_minutes_strict_3x",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        67,
+        73
+      ],
+      "exported": true,
+      "signature": "test_compute_lookback_minutes_strict_3x(horizon: int, expected_lookback: int) -> None",
+      "description": "Verify strict 3x lookback window across valid horizon range.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_damped_holt_forecast_and_summary_trends",
+      "kind": "function",
+      "name": "test_damped_holt_forecast_and_summary_trends",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        120,
+        143
+      ],
+      "exported": true,
+      "signature": "test_damped_holt_forecast_and_summary_trends() -> None",
+      "description": "Verify Damped Holt's predicts trends, handles flatlines, and builds compact summaries.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_historical_summary_tolerates_partial_and_empty_data",
+      "kind": "function",
+      "name": "test_historical_summary_tolerates_partial_and_empty_data",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        146,
+        163
+      ],
+      "exported": true,
+      "signature": "test_historical_summary_tolerates_partial_and_empty_data() -> None",
+      "description": "Verify historical insight summary uses available data and marks partial/no_data.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_validate_all_parameters_fails_fast_when_one_sensor_disconnected",
+      "kind": "function",
+      "name": "test_validate_all_parameters_fails_fast_when_one_sensor_disconnected",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        106,
+        117
+      ],
+      "exported": true,
+      "signature": "test_validate_all_parameters_fails_fast_when_one_sensor_disconnected() -> None",
+      "description": "Verify single-parameter disconnect fails the whole multi-parameter validation.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_validate_rejects_mid_series_disconnect",
+      "kind": "function",
+      "name": "test_validate_rejects_mid_series_disconnect",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        83,
+        90
+      ],
+      "exported": true,
+      "signature": "test_validate_rejects_mid_series_disconnect() -> None",
+      "description": "Verify a >90s mid-series gap triggers exact 'Not enough data / disconnected' error.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_model_analytics.py::test_validate_rejects_stale_tail_and_out_of_bounds",
+      "kind": "function",
+      "name": "test_validate_rejects_stale_tail_and_out_of_bounds",
+      "domain": "tests",
+      "path": "tests/test_model_analytics.py",
+      "line_range": [
+        93,
+        103
+      ],
+      "exported": true,
+      "signature": "test_validate_rejects_stale_tail_and_out_of_bounds() -> None",
+      "description": "Verify stale sensor tails and physically impossible values fail continuity checks.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "backend/app/__init__.py",
+      "to": "backend/app/main.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/config.py::get_settings",
+      "to": "backend/app/config.py::Settings",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/config.py::get_settings",
+      "to": "backend/app/config.py::Settings",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/dependencies.py",
+      "to": "backend/app/config.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/dependencies.py",
+      "to": "backend/app/repositories/sensor_repository.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/dependencies.py",
+      "to": "backend/app/services/analytics_service.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/dependencies.py",
+      "to": "backend/app/services/insight_generator.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/dependencies.py::get_analytics_service",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/dependencies.py::get_insight_generator",
+      "to": "backend/app/config.py::Settings",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/dependencies.py::get_insight_generator",
+      "to": "backend/app/services/insight_generator.py::GeminiInsightGenerator",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/dependencies.py::get_sensor_repository",
+      "to": "backend/app/config.py::Settings",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/dependencies.py::get_sensor_repository",
+      "to": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/main.py",
+      "to": "backend/app/config.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/main.py",
+      "to": "backend/app/exceptions.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/main.py",
+      "to": "backend/app/routes/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/main.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/main.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/main.py::create_app",
+      "to": "backend/app/config.py::get_settings",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/__init__.py",
+      "to": "backend/app/repositories/sensor_repository.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.fetch_readings",
+      "to": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository._load_rows",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.fetch_readings",
+      "to": "model/app/types.py::SensorReading",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/routes/__init__.py",
+      "to": "backend/app/routes/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/routes/analytics.py",
+      "to": "backend/app/dependencies.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/routes/analytics.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/routes/analytics.py",
+      "to": "backend/app/services/analytics_service.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::create_forecast",
+      "to": "backend/app/schemas/analytics.py::ForecastRequest",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::create_forecast",
+      "to": "backend/app/schemas/analytics.py::ForecastResponse",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::create_forecast",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService.generate_forecast",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::create_insights",
+      "to": "backend/app/schemas/analytics.py::InsightRequest",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::create_insights",
+      "to": "backend/app/schemas/analytics.py::InsightResponse",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::create_insights",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::get_recent_readings",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService.get_recent_readings",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::health_check",
+      "to": "backend/app/schemas/analytics.py::HealthResponse",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::health_check",
+      "to": "backend/app/schemas/analytics.py::HealthResponse",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/schemas/__init__.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/schemas/analytics.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/schemas/analytics.py::InsightRequest.validate_hour_window",
+      "to": "backend/app/schemas/analytics.py::InsightRequest",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/services/__init__.py",
+      "to": "backend/app/services/analytics_service.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/__init__.py",
+      "to": "backend/app/services/insight_generator.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "backend/app/exceptions.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "backend/app/repositories/sensor_repository.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "backend/app/services/insight_generator.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "model/app/forecaster.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "model/app/summarizer.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py",
+      "to": "model/app/validation.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService._fetch_validate_and_forecast",
+      "to": "model/app/forecaster.py::forecast_all_parameters",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService._fetch_validate_and_forecast",
+      "to": "model/app/validation.py::ceil_to_minute",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService._fetch_validate_and_forecast",
+      "to": "model/app/validation.py::compute_lookback_minutes",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService._fetch_validate_and_forecast",
+      "to": "model/app/validation.py::validate_all_parameters",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_forecast",
+      "to": "backend/app/schemas/analytics.py::ForecastResponse",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_forecast",
+      "to": "backend/app/schemas/analytics.py::ForecastResponse",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_forecast",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService._fetch_validate_and_forecast",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "to": "backend/app/exceptions.py::InsightGenerationError",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "to": "backend/app/schemas/analytics.py::InsightRequest",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "to": "backend/app/schemas/analytics.py::InsightResponse",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "to": "backend/app/schemas/analytics.py::InsightResponse",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "to": "backend/app/services/insight_generator.py::format_insight_paragraphs",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.generate_insights",
+      "to": "model/app/summarizer.py::build_all_historical_insight_contexts",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/analytics_service.py::AnalyticsService.get_recent_readings",
+      "to": "model/app/validation.py::ceil_to_minute",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py",
+      "to": "backend/app/exceptions.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py::GeminiInsightGenerator.generate_insights",
+      "to": "backend/app/exceptions.py::InsightGenerationError",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py::GeminiInsightGenerator.generate_insights",
+      "to": "backend/app/schemas/analytics.py::SensorInsights",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py::GeminiInsightGenerator.generate_insights",
+      "to": "backend/app/services/insight_generator.py::GeminiInsightGenerator._build_prompt",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py::InsightGenerator.generate_insights",
+      "to": "backend/app/schemas/analytics.py::SensorInsights",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/services/insight_generator.py::format_insight_paragraphs",
+      "to": "backend/app/schemas/analytics.py::SensorInsights",
+      "type": "validates_with"
+    },
+    {
+      "from": "model/app/__init__.py",
+      "to": "model/app/forecaster.py",
+      "type": "imports"
+    },
+    {
+      "from": "model/app/__init__.py",
+      "to": "model/app/summarizer.py",
+      "type": "imports"
+    },
+    {
+      "from": "model/app/__init__.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "model/app/__init__.py",
+      "to": "model/app/validation.py",
+      "type": "imports"
+    },
+    {
+      "from": "model/app/forecaster.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "model/app/forecaster.py::forecast_all_parameters",
+      "to": "model/app/forecaster.py::forecast_parameter",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/forecaster.py::forecast_parameter",
+      "to": "model/app/forecaster.py::_safe_float",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/forecaster.py::forecast_parameter",
+      "to": "model/app/forecaster.py::clamp_value",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/forecaster.py::forecast_parameter",
+      "to": "model/app/types.py::HoltModelParams",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/forecaster.py::forecast_parameter",
+      "to": "model/app/types.py::ParameterForecast",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/forecaster.py::forecast_parameter",
+      "to": "model/app/types.py::ParameterForecast",
+      "type": "validates_with"
+    },
+    {
+      "from": "model/app/summarizer.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "model/app/summarizer.py::build_all_historical_insight_contexts",
+      "to": "model/app/summarizer.py::build_historical_insight_context",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/summarizer.py::build_historical_insight_context",
+      "to": "model/app/summarizer.py::_is_valid_value",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/summarizer.py::build_historical_insight_context",
+      "to": "model/app/types.py::SensorInsightContext",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/summarizer.py::build_historical_insight_context",
+      "to": "model/app/types.py::SensorInsightContext",
+      "type": "validates_with"
+    },
+    {
+      "from": "model/app/validation.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "model/app/validation.py::validate_all_parameters",
+      "to": "model/app/types.py::InsufficientOrDisconnectedDataError",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/validation.py::validate_all_parameters",
+      "to": "model/app/validation.py::validate_and_align_series",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/validation.py::validate_and_align_series",
+      "to": "model/app/types.py::InsufficientOrDisconnectedDataError",
+      "type": "calls"
+    },
+    {
+      "from": "model/app/validation.py::validate_and_align_series",
+      "to": "model/app/validation.py::_check_physical_bounds",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "backend/app/dependencies.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "backend/app/main.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "backend/app/repositories/sensor_repository.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "backend/app/services/analytics_service.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "backend/app/services/insight_generator.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_api.py::StubInsightGenerator.generate_insights",
+      "to": "backend/app/schemas/analytics.py::SensorInsights",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::StubInsightGenerator.generate_insights",
+      "to": "backend/app/schemas/analytics.py::SensorInsights",
+      "type": "validates_with"
+    },
+    {
+      "from": "tests/test_api.py::_build_client",
+      "to": "backend/app/main.py::create_app",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::_build_client",
+      "to": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::_build_client",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_forecast_rejects_invalid_horizon_and_extra_fields",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_forecast_returns_exact_error_when_disconnected_or_sparse",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_forecast_success_across_min_mid_and_max_horizons",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_current_day_and_hour_range",
+      "to": "tests/test_api.py::StubInsightGenerator",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_current_day_and_hour_range",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_rejects_invalid_hour_range",
+      "to": "tests/test_api.py::StubInsightGenerator",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_rejects_invalid_hour_range",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_returns_503_when_gemini_api_key_missing",
+      "to": "backend/app/services/insight_generator.py::GeminiInsightGenerator",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_returns_503_when_gemini_api_key_missing",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_uses_available_data_when_sparse_or_disconnected",
+      "to": "tests/test_api.py::StubInsightGenerator",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_create_insights_uses_available_data_when_sparse_or_disconnected",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_health_check_returns_ok",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py",
+      "to": "model/app/__init__.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_model_analytics.py",
+      "to": "model/app/forecaster.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_model_analytics.py",
+      "to": "model/app/summarizer.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_model_analytics.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_model_analytics.py",
+      "to": "model/app/validation.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_model_analytics.py::_make_series",
+      "to": "model/app/types.py::SensorReading",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_ceil_to_minute_keeps_exact_minute_and_converts_tz",
+      "to": "model/app/validation.py::ceil_to_minute",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_ceil_to_minute_rejects_naive_datetime",
+      "to": "model/app/validation.py::ceil_to_minute",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_ceil_to_minute_rounds_up_partial_seconds",
+      "to": "model/app/validation.py::ceil_to_minute",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_clamp_value_respects_physical_bounds",
+      "to": "model/app/forecaster.py::clamp_value",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_compute_lookback_minutes_rejects_out_of_bounds",
+      "to": "model/app/validation.py::compute_lookback_minutes",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_compute_lookback_minutes_strict_3x",
+      "to": "model/app/validation.py::compute_lookback_minutes",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_damped_holt_forecast_and_summary_trends",
+      "to": "model/app/forecaster.py::forecast_all_parameters",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_damped_holt_forecast_and_summary_trends",
+      "to": "model/app/summarizer.py::build_all_historical_insight_contexts",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_damped_holt_forecast_and_summary_trends",
+      "to": "model/app/validation.py::validate_all_parameters",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_damped_holt_forecast_and_summary_trends",
+      "to": "tests/test_model_analytics.py::_make_series",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_historical_summary_tolerates_partial_and_empty_data",
+      "to": "model/app/summarizer.py::build_all_historical_insight_contexts",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_historical_summary_tolerates_partial_and_empty_data",
+      "to": "tests/test_model_analytics.py::_make_series",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_validate_all_parameters_fails_fast_when_one_sensor_disconnected",
+      "to": "model/app/validation.py::validate_all_parameters",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_validate_all_parameters_fails_fast_when_one_sensor_disconnected",
+      "to": "tests/test_model_analytics.py::_make_series",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_validate_rejects_mid_series_disconnect",
+      "to": "model/app/validation.py::validate_and_align_series",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_validate_rejects_mid_series_disconnect",
+      "to": "tests/test_model_analytics.py::_make_series",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_validate_rejects_stale_tail_and_out_of_bounds",
+      "to": "model/app/types.py::SensorReading",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_validate_rejects_stale_tail_and_out_of_bounds",
+      "to": "model/app/validation.py::validate_and_align_series",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_model_analytics.py::test_validate_rejects_stale_tail_and_out_of_bounds",
+      "to": "tests/test_model_analytics.py::_make_series",
+      "type": "calls"
+    }
+  ]
+}

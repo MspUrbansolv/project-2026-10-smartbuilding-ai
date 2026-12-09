@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "project_name": "smart-building",
+  "platforms": [
+    "api"
+  ],
+  "active_blueprints": [
+    ".harness/infra/core.md",
+    ".harness/infra/backend.md",
+    ".harness/infra/contracts.md"
+  ],
+  "domains": [
+    {
+      "name": "model",
+      "root": "model/app",
+      "map_file": ".harness/maps/model.md"
+    },
+    {
+      "name": "backend",
+      "root": "backend/app",
+      "map_file": ".harness/maps/backend.md"
+    },
+    {
+      "name": "tests",
+      "root": "tests",
+      "map_file": ".harness/maps/tests.md"
+    }
+  ],
+  "exclude_globs": [
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/__pycache__/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/*.generated.ts",
+    "**/migrations/**",
+    "**/template/**"
+  ],
+  "ui_design_system": {
+    "adapters": [],
+    "tokens_file": "",
+    "aesthetic_direction": "none",
+    "component_library": "none"
+  },
+  "commands": {
+    "test": "pytest",
+    "lint": "ruff check model backend",
+    "typecheck": "mypy model/app backend/app",
+    "dev_server": "uvicorn backend.app.main:app --reload",
+    "dev_url": "http://localhost:8000"
+  },
+  "review_policy": {
+    "personas": [
+      "ceo",
+      "engineer",
+      "qa"
+    ],
+    "default_mode": "quick"
+  }
+}

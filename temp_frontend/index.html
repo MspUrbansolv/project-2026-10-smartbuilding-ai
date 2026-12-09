@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Building — Water Quality Monitor &amp; Forecast (Temporary UI)</title>
+  <style>
+    /* 3-Tier Semantic Token Contract: Primitive -> Semantic -> Component */
+    :root {
+      /* Primitive tokens */
+      --p-slate-50: #f8fafc;
+      --p-slate-100: #f1f5f9;
+      --p-slate-200: #e2e8f0;
+      --p-slate-500: #64748b;
+      --p-slate-700: #334155;
+      --p-slate-900: #0f172a;
+      --p-white: #ffffff;
+      --p-blue-600: #2563eb;
+      --p-blue-700: #1d4ed8;
+      --p-blue-50: #eff6ff;
+      --p-emerald-600: #059669;
+      --p-emerald-50: #ecfdf5;
+      --p-red-600: #dc2626;
+      --p-red-50: #fef2f2;
+      --p-amber-600: #d97706;
+      --p-radius-sm: 6px;
+      --p-radius-md: 10px;
+      --p-space-1: 4px;
+      --p-space-2: 8px;
+      --p-space-3: 12px;
+      --p-space-4: 16px;
+      --p-space-6: 24px;
+
+      /* Semantic tokens */
+      --bg-canvas: var(--p-slate-50);
+      --bg-surface: var(--p-white);
+      --bg-subtle: var(--p-slate-100);
+      --border-default: var(--p-slate-200);
+      --text-primary: var(--p-slate-900);
+      --text-secondary: var(--p-slate-700);
+      --text-muted: var(--p-slate-500);
+      --accent-primary: var(--p-blue-600);
+      --accent-primary-hover: var(--p-blue-700);
+      --accent-soft: var(--p-blue-50);
+      --status-ok: var(--p-emerald-600);
+      --status-ok-bg: var(--p-emerald-50);
+      --status-err: var(--p-red-600);
+      --status-err-bg: var(--p-red-50);
+
+      /* Component tokens */
+      --card-padding: var(--p-space-4);
+      --card-radius: var(--p-radius-md);
+      --btn-radius: var(--p-radius-sm);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      padding: var(--p-space-4) var(--p-space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--p-space-3);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--p-space-2);
+      padding: var(--p-space-1) var(--p-space-3);
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .status-pill.ok { background: var(--status-ok-bg); color: var(--status-ok); }
+    .status-pill.err { background: var(--status-err-bg); color: var(--status-err); }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--p-space-6);
+      display: grid;
+      gap: var(--p-space-6);
+    }
+
+    section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--card-radius);
+      padding: var(--card-padding);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--p-space-2);
+      margin-bottom: var(--p-space-4);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .sensor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--p-space-4);
+    }
+    .sensor-card {
+      border: 1px solid var(--border-default);
+      border-radius: var(--p-radius-sm);
+      padding: var(--p-space-4);
+      background: var(--bg-canvas);
+    }
+    .sensor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: var(--p-space-2);
+    }
+    .sensor-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .sensor-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .sensor-unit {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: var(--p-space-1);
+    }
+    .sensor-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: var(--p-space-2);
+      font-variant-numeric: tabular-nums;
+    }
+    svg.sparkline {
+      width: 100%;
+      height: 56px;
+      display: block;
+      margin-top: var(--p-space-2);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--p-space-4);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--p-space-1);
+    }
+    label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    input[type="number"] {
+      width: 150px;
+      padding: var(--p-space-2) var(--p-space-3);
+      border: 1px solid var(--border-default);
+      border-radius: var(--btn-radius);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+    .presets {
+      display: flex;
+      gap: var(--p-space-2);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-default);
+      border-radius: var(--btn-radius);
+      padding: var(--p-space-2) var(--p-space-4);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    button:hover:not(:disabled) { background: var(--bg-subtle); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--p-white);
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-primary-hover); }
+    button.chip {
+      padding: var(--p-space-1) var(--p-space-3);
+      font-size: 0.8125rem;
+    }
+
+    .banner {
+      padding: var(--p-space-3) var(--p-space-4);
+      border-radius: var(--p-radius-sm);
+      font-size: 0.875rem;
+      margin-top: var(--p-space-4);
+    }
+    .banner.error {
+      background: var(--status-err-bg);
+      color: var(--status-err);
+      border: 1px solid #fecaca;
+    }
+    .banner.info {
+      background: var(--accent-soft);
+      color: var(--text-secondary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--p-space-3);
+      margin-top: var(--p-space-4);
+    }
+    .result-card {
+      border: 1px solid var(--border-default);
+      border-radius: var(--p-radius-sm);
+      padding: var(--p-space-3);
+      background: var(--bg-canvas);
+    }
+    .insight-box {
+      margin-top: var(--p-space-4);
+      padding: var(--p-space-4);
+      border: 1px solid var(--border-default);
+      border-radius: var(--p-radius-sm);
+      background: var(--bg-canvas);
+    }
+    .insight-box h3 {
+      margin: 0 0 var(--p-space-3) 0;
+      font-size: 0.9375rem;
+    }
+    .insight-paragraph {
+      margin: 0 0 var(--p-space-3) 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+    .insight-paragraph:last-child { margin-bottom: 0; }
+    .skeleton {
+      height: 76px;
+      border-radius: var(--p-radius-sm);
+      background: var(--bg-subtle);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Smart Building — Water Quality Monitor</h1>
+      <div class="subtitle">Temporary Console · Damped Holt's Forecast &amp; Gemini Insights (Bahasa Indonesia)</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span id="healthPill" class="status-pill" aria-live="polite">Checking API…</span>
+      <button id="refreshBtn" type="button">Refresh Sensors</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Sensor Monitor -->
+    <section aria-labelledby="monitor-heading">
+      <div class="section-header">
+        <h2 id="monitor-heading">Live Sensor Monitor (Last 60 Minutes)</h2>
+        <span id="monitorTimestamp" class="subtitle">—</span>
+      </div>
+      <div id="monitorError" class="banner error hidden" role="alert"></div>
+      <div id="sensorGrid" class="sensor-grid">
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 2. Damped Holt's Forecast Runner -->
+    <section aria-labelledby="forecast-heading">
+      <div class="section-header">
+        <h2 id="forecast-heading">Damped Holt's Forecast (5–360 Minutes Ahead)</h2>
+        <span id="lookbackBadge" class="subtitle">Lookback window: 180 min (3×)</span>
+      </div>
+
+      <form id="forecastForm" class="controls-row" novalidate>
+        <div class="field">
+          <label for="horizonInput">Horizon (minutes, 5–360)</label>
+          <input id="horizonInput" type="number" min="5" max="360" value="60" required />
+        </div>
+
+        <div class="field">
+          <label>Quick Presets</label>
+          <div class="presets">
+            <button type="button" class="chip" data-min="5">5m</button>
+            <button type="button" class="chip" data-min="30">30m</button>
+            <button type="button" class="chip" data-min="60">60m</button>
+            <button type="button" class="chip" data-min="180">3h</button>
+            <button type="button" class="chip" data-min="360">6h</button>
+          </div>
+        </div>
+
+        <button id="runForecastBtn" type="button" class="primary">Run Forecast</button>
+      </form>
+
+      <div id="forecastStatus" class="banner info">
+        Choose a horizon (5–360 minutes) and click <strong>Run Forecast</strong>.
+      </div>
+      <div id="forecastError" class="banner error hidden" role="alert"></div>
+
+      <div id="resultsContainer" class="hidden">
+        <div id="resultsMeta" class="subtitle" style="margin-top:16px;"></div>
+        <div id="resultsGrid" class="results-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Historical Gemini LLM Insights -->
+    <section aria-labelledby="insights-heading">
+      <div class="section-header">
+        <h2 id="insights-heading">Gemini LLM Insights (Bahasa Indonesia)</h2>
+        <span class="subtitle">Hourly range (hour x → y) or Current Day · Uses available data</span>
+      </div>
+
+      <form id="insightForm" class="controls-row" novalidate>
+        <div class="field">
+          <label for="insightMode">Mode</label>
+          <select id="insightMode" style="padding:8px 12px; border:1px solid var(--border-default); border-radius:var(--btn-radius); font-size:0.9375rem; background:var(--bg-surface);">
+            <option value="current_day" selected>Current Day (00:00 → Now)</option>
+            <option value="hour_range">Hour Range (Hour X → Hour Y)</option>
+          </select>
+        </div>
+
+        <div id="hourRangeFields" class="hidden" style="display:none; gap:12px; align-items:flex-end;">
+          <div class="field">
+            <label for="startHourInput">Start Hour (0–23)</label>
+            <input id="startHourInput" type="number" min="0" max="23" value="0" style="width:110px;" />
+          </div>
+          <div class="field">
+            <label for="endHourInput">End Hour (1–24)</label>
+            <input id="endHourInput" type="number" min="1" max="24" value="12" style="width:110px;" />
+          </div>
+        </div>
+
+        <button id="runInsightsBtn" type="button" class="primary">Generate Gemini Insights</button>
+      </form>
+
+      <div id="insightStatus" class="banner info">
+        Select <strong>Current Day</strong> or an <strong>Hour Range</strong> and click <strong>Generate Gemini Insights</strong>.
+      </div>
+      <div id="insightError" class="banner error hidden" role="alert"></div>
+
+      <div id="insightBox" class="insight-box hidden">
+        <div id="insightMeta" class="subtitle" style="margin-bottom:12px;"></div>
+        <h3>Ringkasan Insight Sensor (pH · TDS · Turbidity)</h3>
+        <div id="insightParagraphs"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SENSOR_META = {
+      ph: { label: "pH", unit: "pH", color: "#2563eb" },
+      tds: { label: "TDS", unit: "mg/L", color: "#059669" },
+      turbidity: { label: "Turbidity", unit: "NTU", color: "#d97706" },
+    };
+
+    const horizonInput = document.getElementById("horizonInput");
+    const lookbackBadge = document.getElementById("lookbackBadge");
+    const healthPill = document.getElementById("healthPill");
+    const sensorGrid = document.getElementById("sensorGrid");
+    const monitorTimestamp = document.getElementById("monitorTimestamp");
+    const monitorError = document.getElementById("monitorError");
+    const forecastStatus = document.getElementById("forecastStatus");
+    const forecastError = document.getElementById("forecastError");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const resultsMeta = document.getElementById("resultsMeta");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const insightMode = document.getElementById("insightMode");
+    const hourRangeFields = document.getElementById("hourRangeFields");
+    const startHourInput = document.getElementById("startHourInput");
+    const endHourInput = document.getElementById("endHourInput");
+    const insightStatus = document.getElementById("insightStatus");
+    const insightError = document.getElementById("insightError");
+    const insightBox = document.getElementById("insightBox");
+    const insightMeta = document.getElementById("insightMeta");
+    const insightParagraphs = document.getElementById("insightParagraphs");
+    const runForecastBtn = document.getElementById("runForecastBtn");
+    const runInsightsBtn = document.getElementById("runInsightsBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function updateLookbackLabel() {
+      const m = Number(horizonInput.value);
+      if (Number.isInteger(m) && m >= 5 && m <= 360) {
+        lookbackBadge.textContent = `Lookback window: ${m * 3} min (3×)`;
+      } else {
+        lookbackBadge.textContent = "Horizon must be an integer between 5 and 360";
+      }
+    }
+
+    function updateInsightModeUI() {
+      const isRange = insightMode.value === "hour_range";
+      hourRangeFields.style.display = isRange ? "flex" : "none";
+      hourRangeFields.classList.toggle("hidden", !isRange);
+    }
+
+    function buildSparkline(values, color) {
+      if (!values.length) return "";
+      const w = 240, h = 56, pad = 4;
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const span = max - min || 1;
+      const pts = values.map((v, i) => {
+        const x = pad + (i / Math.max(1, values.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / span) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      return `<svg class="sparkline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+        <polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}" />
+      </svg>`;
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/api/v1/health");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        healthPill.textContent = "API Online";
+        healthPill.className = "status-pill ok";
+      } catch {
+        healthPill.textContent = "API Unreachable";
+        healthPill.className = "status-pill err";
+      }
+    }
+
+    async function loadRecentReadings() {
+      monitorError.classList.add("hidden");
+      try {
+        const res = await fetch("/api/v1/readings/recent?minutes=60");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        monitorTimestamp.textContent = `Ref UTC: ${data.reference_time}`;
+        sensorGrid.innerHTML = ["ph", "tds", "turbidity"].map((key) => {
+          const meta = SENSOR_META[key];
+          const pts = data.sensors[key] || [];
+          const vals = pts.map((p) => p.value);
+          if (!vals.length) {
+            return `<div class="sensor-card">
+              <div class="sensor-name">${meta.label}</div>
+              <div class="subtitle">No readings available</div>
+            </div>`;
+          }
+          const latest = vals[vals.length - 1];
+          const min = Math.min(...vals);
+          const max = Math.max(...vals);
+          return `<div class="sensor-card">
+            <div class="sensor-top">
+              <span class="sensor-name">${meta.label}</span>
+              <span class="sensor-value">${latest}<span class="sensor-unit">${meta.unit}</span></span>
+            </div>
+            ${buildSparkline(vals, meta.color)}
+            <div class="sensor-meta">
+              <span>Min: ${min}</span>
+              <span>Points: ${vals.length}</span>
+              <span>Max: ${max}</span>
+            </div>
+          </div>`;
+        }).join("");
+      } catch (err) {
+        monitorError.textContent = `Failed to load recent sensor readings: ${err.message}`;
+        monitorError.classList.remove("hidden");
+      }
+    }
+
+    async function runForecast() {
+      const horizon = Number(horizonInput.value);
+      forecastError.classList.add("hidden");
+      resultsContainer.classList.add("hidden");
+
+      if (!Number.isInteger(horizon) || horizon < 5 || horizon > 360) {
+        forecastError.textContent = "Please enter a valid integer horizon between 5 and 360 minutes.";
+        forecastError.classList.remove("hidden");
+        return;
+      }
+
+      runForecastBtn.disabled = true;
+      forecastStatus.textContent = `Running Damped Holt's Forecast for +${horizon} minutes…`;
+      forecastStatus.classList.remove("hidden");
+
+      try {
+        const res = await fetch("/api/v1/forecast", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ horizon_minutes: horizon }),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          const code = body.code ? `[${body.code}] ` : "";
+          throw new Error(`${code}${body.message || `HTTP ${res.status}`}`);
+        }
+
+        forecastStatus.classList.add("hidden");
+        resultsMeta.textContent =
+          `Reference UTC: ${body.reference_time}  →  Target UTC (+${body.horizon_minutes}m): ${body.target_timestamp}`;
+
+        resultsGrid.innerHTML = ["ph", "tds", "turbidity"].map((key) => {
+          const meta = SENSOR_META[key];
+          const p = body.predictions[key];
+          return `<div class="result-card">
+            <div class="sensor-top">
+              <span class="sensor-name">${meta.label} Forecast</span>
+              <span class="sensor-value">${p.predicted_value}<span class="sensor-unit">${p.unit}</span></span>
+            </div>
+            <div class="sensor-meta">
+              <span>Lookback: ${p.lookback_minutes}m (${p.input_points} pts)</span>
+            </div>
+            <div class="sensor-meta">
+              <span>α=${p.model_params.alpha}</span>
+              <span>β=${p.model_params.beta}</span>
+              <span>φ=${p.model_params.phi}</span>
+            </div>
+          </div>`;
+        }).join("");
+        resultsContainer.classList.remove("hidden");
+      } catch (err) {
+        forecastStatus.classList.add("hidden");
+        forecastError.textContent = err.message;
+        forecastError.classList.remove("hidden");
+      } finally {
+        runForecastBtn.disabled = false;
+      }
+    }
+
+    async function runInsights() {
+      insightError.classList.add("hidden");
+      insightBox.classList.add("hidden");
+
+      const mode = insightMode.value;
+      const payload = { mode };
+      if (mode === "hour_range") {
+        const s = Number(startHourInput.value);
+        const e = Number(endHourInput.value);
+        if (!Number.isInteger(s) || !Number.isInteger(e) || s < 0 || s > 23 || e < 1 || e > 24 || s >= e) {
+          insightError.textContent = "Start hour must be 0–23, end hour 1–24, and start_hour < end_hour.";
+          insightError.classList.remove("hidden");
+          return;
+        }
+        payload.start_hour = s;
+        payload.end_hour = e;
+      }
+
+      runInsightsBtn.disabled = true;
+      insightStatus.textContent = "Generating Bahasa Indonesia insights from Gemini API…";
+      insightStatus.classList.remove("hidden");
+
+      try {
+        const res = await fetch("/api/v1/insights", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          const code = body.code ? `[${body.code}] ` : "";
+          throw new Error(`${code}${body.message || `HTTP ${res.status}`}`);
+        }
+
+        insightStatus.classList.add("hidden");
+        const sc = body.sample_counts;
+        insightMeta.textContent =
+          `Window UTC: ${body.window_start} → ${body.window_end} · Samples used: pH=${sc.ph}, TDS=${sc.tds}, Turbidity=${sc.turbidity}`;
+
+        const paras = body.insight.split("\n\n").filter(Boolean);
+        insightParagraphs.innerHTML = paras
+          .map(() => `<p class="insight-paragraph"></p>`)
+          .join("");
+        insightParagraphs.querySelectorAll("p").forEach((el, idx) => {
+          el.textContent = paras[idx];
+        });
+        insightBox.classList.remove("hidden");
+      } catch (err) {
+        insightStatus.classList.add("hidden");
+        insightError.textContent = err.message;
+        insightError.classList.remove("hidden");
+      } finally {
+        runInsightsBtn.disabled = false;
+      }
+    }
+
+    document.querySelectorAll("button.chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        horizonInput.value = btn.dataset.min;
+        updateLookbackLabel();
+      });
+    });
+
+    horizonInput.addEventListener("input", updateLookbackLabel);
+    insightMode.addEventListener("change", updateInsightModeUI);
+    runForecastBtn.addEventListener("click", runForecast);
+    runInsightsBtn.addEventListener("click", runInsights);
+    refreshBtn.addEventListener("click", () => { checkHealth(); loadRecentReadings(); });
+
+    updateLookbackLabel();
+    updateInsightModeUI();
+    checkHealth();
+    loadRecentReadings();
+  </script>
+</body>
+</html>
+

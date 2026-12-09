@@ -1,0 +1,84 @@
+"""Thin FastAPI route handlers for health, forecasting, and Gemini sensor insights."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, Query
+
+from backend.app.dependencies import get_analytics_service
+from backend.app.schemas.analytics import (
+    ErrorResponse,
+    ForecastRequest,
+    ForecastResponse,
+    HealthResponse,
+    InsightRequest,
+    InsightResponse,
+)
+from backend.app.services.analytics_service import AnalyticsService
+
+router = APIRouter(prefix="/api/v1", tags=["analytics"])
+
+
+@router.get(
+    "/health",
+    response_model=HealthResponse,
+    summary="Check service liveness",
+)
+def health_check() -> HealthResponse:
+    """Return service liveness status for health probes.
+
+    Usage: GET /api/v1/health
+    """
+    return HealthResponse(status="ok")
+
+
+@router.get(
+    "/readings/recent",
+    summary="Fetch recent sensor readings for temporary monitoring UI",
+)
+def get_recent_readings(
+    minutes: int = Query(default=60, ge=5, le=1080),
+    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008
+) -> dict[str, object]:
+    """Return recent pH, TDS, and turbidity readings for the temporary monitor dashboard.
+
+    Usage: GET /api/v1/readings/recent?minutes=60
+    """
+    return service.get_recent_readings(minutes=minutes)
+
+
+@router.post(
+    "/forecast",
+    response_model=ForecastResponse,
+    responses={422: {"model": ErrorResponse}},
+    summary="Forecast pH, TDS, and turbidity using Damped Holt's",
+)
+def create_forecast(
+    payload: ForecastRequest,
+    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008
+) -> ForecastResponse:
+    """Forecast pH, TDS, and turbidity at reference_time + horizon_minutes (Phase 1: public).
+
+    Usage: POST /api/v1/forecast with {"horizon_minutes": 60}
+    """
+    return service.generate_forecast(horizon_minutes=payload.horizon_minutes)
+
+
+@router.post(
+    "/insights",
+    response_model=InsightResponse,
+    responses={
+        422: {"model": ErrorResponse},
+        503: {"model": ErrorResponse},
+    },
+    summary="Generate historical per-sensor Gemini natural-language insights",
+)
+def create_insights(
+    payload: InsightRequest,
+    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008
+) -> InsightResponse:
+    """Return 3-paragraph Gemini insights for current_day or hour_range using available data.
+
+    Usage: POST /api/v1/insights with {"mode": "hour_range", "start_hour": 8, "end_hour": 12}
+    """
+    return service.generate_insights(request=payload)
+
