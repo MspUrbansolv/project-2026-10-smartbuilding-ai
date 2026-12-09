@@ -80,7 +80,7 @@
 
 ## `backend/app/main.py`
 
-### `create_app` (function, L22-L117) [DYNAMIC CALLS]
+### `create_app` (function, L21-L108) [DYNAMIC CALLS]
 - **ID:** `backend/app/main.py::create_app`
 - **Signature:** `create_app() -> FastAPI`
 - **Description:** Create and configure the FastAPI application with routes and error handlers.

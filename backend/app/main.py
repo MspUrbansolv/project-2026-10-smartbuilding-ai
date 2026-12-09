@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import logging
-from pathlib import Path
 
 from fastapi import FastAPI, Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse
 
 from backend.app.config import get_settings
 from backend.app.exceptions import InsightGenerationError
@@ -105,14 +104,6 @@ def create_app() -> FastAPI:
         )
 
     application.include_router(analytics_router)
-
-    temp_ui = Path("temp_frontend/index.html")
-    if temp_ui.exists():
-
-        @application.get("/", include_in_schema=False)
-        async def serve_temp_frontend() -> FileResponse:
-            """Serve the temporary monitoring frontend when temp_frontend/index.html exists."""
-            return FileResponse(temp_ui)
 
     return application
 

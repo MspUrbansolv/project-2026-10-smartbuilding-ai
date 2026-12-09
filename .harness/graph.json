@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T04:26:07Z",
-  "git_head": "81e51eb",
+  "generated_at": "2026-12-09T04:29:33Z",
+  "git_head": "357258b",
   "file_stats": {
     "backend/app/__init__.py": {
       "mtime_ns": 1796722440388805074,
@@ -24,9 +24,9 @@
       "sha256": "950028918fd18c9055586e3329b9bc325a6a7dfdeda128630ca4701c61bf1743"
     },
     "backend/app/main.py": {
-      "mtime_ns": 1796724278641652466,
-      "size": 4254,
-      "sha256": "47f6a2cfcb12a7d3412addeba5ccb28b54e27078cb186b7c85dca63b5b9c5ae8"
+      "mtime_ns": 1796790561366817992,
+      "size": 3892,
+      "sha256": "340db602350c00c5d6e0d59f9830f92b8e512763c4abac7a6682bebbb1b3df66"
     },
     "backend/app/repositories/__init__.py": {
       "mtime_ns": 1796722443676768767,
@@ -449,7 +449,7 @@
       "path": "backend/app/main.py",
       "line_range": [
         1,
-        121
+        112
       ],
       "exported": true,
       "signature": "backend/app/main.py",
@@ -469,8 +469,8 @@
       "domain": "backend",
       "path": "backend/app/main.py",
       "line_range": [
-        22,
-        117
+        21,
+        108
       ],
       "exported": true,
       "signature": "create_app() -> FastAPI",
