@@ -12,6 +12,8 @@ from backend.app.schemas.analytics import (
     HealthResponse,
     InsightRequest,
     InsightResponse,
+    LampPowerRequest,
+    LampPowerResponse,
 )
 from backend.app.services.analytics_service import AnalyticsService
 
@@ -81,4 +83,19 @@ def create_insights(
     Usage: POST /api/v1/insights with {"mode": "hour_range", "start_hour": 8, "end_hour": 12}
     """
     return service.generate_insights(request=payload)
+
+
+@router.post(
+    "/lamp-power",
+    response_model=LampPowerResponse,
+    responses={422: {"model": ErrorResponse}},
+    summary="Predict lamp_power (W) from illuminance (lux) using branching rules",
+)
+def predict_lamp_power(payload: LampPowerRequest) -> LampPowerResponse:
+    """Predict lamp_power (W) from illuminance (lux) using threshold branching.
+
+    Usage: POST /api/v1/lamp-power with {"illuminance": 250.0}
+    """
+    lamp_power = 180.0 if 150.0 <= payload.illuminance <= 500.0 else 1.3
+    return LampPowerResponse(lamp_power=lamp_power)
 

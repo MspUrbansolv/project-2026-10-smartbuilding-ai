@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-08T10:12:20Z",
-  "git_head": "untracked",
+  "generated_at": "2026-12-09T04:26:07Z",
+  "git_head": "81e51eb",
   "file_stats": {
     "backend/app/__init__.py": {
       "mtime_ns": 1796722440388805074,
@@ -9,7 +9,7 @@
       "sha256": "6c2087fd63ade16c313c8c3fdc5dc854510bfc8f269dac25c898741eb31bd84e"
     },
     "backend/app/config.py": {
-      "mtime_ns": 1796724734696956083,
+      "mtime_ns": 1796724978554441281,
       "size": 2038,
       "sha256": "e50443fc8574323343f19c46199545bd5b6e378ba47af67f9a49fe0fc7a596e1"
     },
@@ -44,9 +44,9 @@
       "sha256": "d991bf662713e3d6c24c51a2e2420f671e0c6bb905d32a64ac76d6d6c06be23b"
     },
     "backend/app/routes/analytics.py": {
-      "mtime_ns": 1796724278977649010,
-      "size": 2535,
-      "sha256": "8ea9f246a4989b11d96d1529475feeb33b134ac4ac5176248911e5b96717b2a2"
+      "mtime_ns": 1796790321965658993,
+      "size": 3134,
+      "sha256": "dc8516a8b5818dea9672a47f514500ad009607225734edfe069dd7a27e01f306"
     },
     "backend/app/schemas/__init__.py": {
       "mtime_ns": 1796724104599440692,
@@ -54,9 +54,9 @@
       "sha256": "6d2d7924042e5f2b4d8f1e4df100214ec41e9c726893eb5f765f486b2a6898d4"
     },
     "backend/app/schemas/analytics.py": {
-      "mtime_ns": 1796724279829640249,
-      "size": 4604,
-      "sha256": "868a062b00440489388cd6d2d204ee93d4e7cae465ea17f13266a1bda6ad99b2"
+      "mtime_ns": 1796790321957658955,
+      "size": 5333,
+      "sha256": "9e42a098e2bbac8f936c0c62594ff5277fd0048f3a39ff8f614b9d16ba27c3c0"
     },
     "backend/app/services/__init__.py": {
       "mtime_ns": 1796722446700735389,
@@ -69,7 +69,7 @@
       "sha256": "560f3fce14b3bd39aee373c883ba5fcb4f3d7e177d149e2b8b0f1eac7568a7e7"
     },
     "backend/app/services/insight_generator.py": {
-      "mtime_ns": 1796724734720955836,
+      "mtime_ns": 1796724978622440579,
       "size": 6364,
       "sha256": "2ac0fded42cf012079f97233c4a0bd54ed2c75455303832ec88caa7916c7c51b"
     },
@@ -109,9 +109,9 @@
       "sha256": "3fcc65ab15ab125d92fceca3bded954c4eff6b3f11555d7665d346276b38e404"
     },
     "tests/test_api.py": {
-      "mtime_ns": 1796724280805630213,
-      "size": 7778,
-      "sha256": "feb721d1424a4a6a50a2583c695132c69122972a6c8a98ab142ecde12ca486ac"
+      "mtime_ns": 1796790329677696076,
+      "size": 8964,
+      "sha256": "84cd15a94228a631aeca821e5491a3f7bf798e70d097479a92c6fe1baf5131c9"
     },
     "tests/test_model_analytics.py": {
       "mtime_ns": 1796724280909629144,
@@ -677,7 +677,7 @@
       "path": "backend/app/routes/analytics.py",
       "line_range": [
         1,
-        85
+        102
       ],
       "exported": true,
       "signature": "backend/app/routes/analytics.py",
@@ -697,8 +697,8 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        49,
-        63
+        51,
+        65
       ],
       "exported": true,
       "signature": "create_forecast(\n    payload: ForecastRequest,\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> ForecastResponse",
@@ -718,8 +718,8 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        66,
-        83
+        68,
+        85
       ],
       "exported": true,
       "signature": "create_insights(\n    payload: InsightRequest,\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> InsightResponse",
@@ -738,8 +738,8 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        34,
-        46
+        36,
+        48
       ],
       "exported": true,
       "signature": "get_recent_readings(\n    minutes: int = Query(default=60, ge=5, le=1080),\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> ...",
@@ -758,13 +758,33 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        21,
-        31
+        23,
+        33
       ],
       "exported": true,
       "signature": "health_check() -> HealthResponse",
       "description": "Return service liveness status for health probes.",
       "usage": "GET /api/v1/health",
+      "capabilities": [
+        "api-endpoint"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/routes/analytics.py::predict_lamp_power",
+      "kind": "endpoint",
+      "name": "predict_lamp_power",
+      "domain": "backend",
+      "path": "backend/app/routes/analytics.py",
+      "line_range": [
+        88,
+        100
+      ],
+      "exported": true,
+      "signature": "predict_lamp_power(payload: LampPowerRequest) -> LampPowerResponse",
+      "description": "Predict lamp_power (W) from illuminance (lux) using threshold branching.",
+      "usage": "POST /api/v1/lamp-power with {\"illuminance\": 250.0}",
       "capabilities": [
         "api-endpoint"
       ],
@@ -800,7 +820,7 @@
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
         1,
-        149
+        180
       ],
       "exported": true,
       "signature": "backend/app/schemas/analytics.py",
@@ -820,8 +840,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        138,
-        148
+        169,
+        179
       ],
       "exported": true,
       "signature": "class ErrorResponse(BaseModel)",
@@ -951,6 +971,46 @@
       "signature": "class InsightResponse(BaseModel)",
       "description": "Historical Gemini natural-language insight response per sensor using available data.",
       "usage": "InsightResponse(mode=\"current_day\", window_start=..., window_end=..., ...)",
+      "capabilities": [
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::LampPowerRequest",
+      "kind": "schema",
+      "name": "LampPowerRequest",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        138,
+        151
+      ],
+      "exported": true,
+      "signature": "class LampPowerRequest(BaseModel)",
+      "description": "Strict request payload for predicting lamp_power from illuminance (lux).",
+      "usage": "LampPowerRequest(illuminance=250.0)",
+      "capabilities": [
+        "schema-validation"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/schemas/analytics.py::LampPowerResponse",
+      "kind": "schema",
+      "name": "LampPowerResponse",
+      "domain": "backend",
+      "path": "backend/app/schemas/analytics.py",
+      "line_range": [
+        154,
+        166
+      ],
+      "exported": true,
+      "signature": "class LampPowerResponse(BaseModel)",
+      "description": "Predicted lamp_power in watts (float) from rule-based illuminance branching.",
+      "usage": "LampPowerResponse(lamp_power=180.0)",
       "capabilities": [
         "schema-validation"
       ],
@@ -1857,7 +1917,7 @@
       "path": "tests/test_api.py",
       "line_range": [
         1,
-        183
+        217
       ],
       "exported": true,
       "signature": "tests/test_api.py",
@@ -2107,6 +2167,47 @@
       "usage": "",
       "capabilities": [
         "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_predict_lamp_power_branching_boundaries",
+      "kind": "function",
+      "name": "test_predict_lamp_power_branching_boundaries",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        185,
+        202
+      ],
+      "exported": true,
+      "signature": "test_predict_lamp_power_branching_boundaries() -> None",
+      "description": "Verify POST /api/v1/lamp-power returns 180.0 W for 150.0..500.0 lux and 1.3 W otherwise.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_predict_lamp_power_rejects_invalid_inputs",
+      "kind": "function",
+      "name": "test_predict_lamp_power_rejects_invalid_inputs",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        205,
+        216
+      ],
+      "exported": true,
+      "signature": "test_predict_lamp_power_rejects_invalid_inputs() -> None",
+      "description": "Verify negative, missing, non-numeric, or extra fields return 422 VALIDATION_ERROR.",
+      "usage": "",
+      "capabilities": [
+        "http-client",
+        "ui-component"
       ],
       "doc_status": "missing_usage",
       "dynamic_calls": false
@@ -2557,6 +2658,21 @@
       "type": "validates_with"
     },
     {
+      "from": "backend/app/routes/analytics.py::predict_lamp_power",
+      "to": "backend/app/schemas/analytics.py::LampPowerRequest",
+      "type": "validates_with"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::predict_lamp_power",
+      "to": "backend/app/schemas/analytics.py::LampPowerResponse",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/routes/analytics.py::predict_lamp_power",
+      "to": "backend/app/schemas/analytics.py::LampPowerResponse",
+      "type": "validates_with"
+    },
+    {
       "from": "backend/app/schemas/__init__.py",
       "to": "backend/app/schemas/analytics.py",
       "type": "imports"
@@ -2953,6 +3069,16 @@
     },
     {
       "from": "tests/test_api.py::test_health_check_returns_ok",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_predict_lamp_power_branching_boundaries",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_api.py::test_predict_lamp_power_rejects_invalid_inputs",
       "to": "tests/test_api.py::_build_client",
       "type": "calls"
     },

@@ -22,6 +22,10 @@ FastAPI analytics service for Smart Building Clean Water (WTP) and Water Sanitat
 
 <!-- HARNESS:DOMAIN_MAPS:START -->
 - **model** (`model/app`): [.harness/maps/model.md](./.harness/maps/model.md)
-- **backend** (`backend/app`): [.harness/maps/backend.md](./.harness/maps/backend.md)
+- **backend/repositories** (`backend/app/repositories`): [.harness/maps/backend-repositories.md](./.harness/maps/backend-repositories.md)
+- **backend/root** (`backend/app`): [.harness/maps/backend-root.md](./.harness/maps/backend-root.md)
+- **backend/routes** (`backend/app/routes`): [.harness/maps/backend-routes.md](./.harness/maps/backend-routes.md)
+- **backend/schemas** (`backend/app/schemas`): [.harness/maps/backend-schemas.md](./.harness/maps/backend-schemas.md)
+- **backend/services** (`backend/app/services`): [.harness/maps/backend-services.md](./.harness/maps/backend-services.md)
 - **tests** (`tests`): [.harness/maps/tests.md](./.harness/maps/tests.md)
 <!-- HARNESS:DOMAIN_MAPS:END -->

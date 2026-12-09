@@ -2,7 +2,7 @@
 # Domain Map: tests
 
 - **Root:** `tests`
-- **Symbols:** 23
+- **Symbols:** 25
 
 ## `tests/test_api.py`
 
@@ -52,6 +52,7 @@
   - `calls` -> `tests/test_api.py::test_create_insights_returns_503_when_gemini_api_key_missing`
   - `calls` -> `tests/test_api.py::test_create_insights_uses_available_data_when_sparse_or_disconnected`
   - `calls` -> `tests/test_api.py::test_health_check_returns_ok`
+  - _... +2 more — run `query_graph.py impact --target tests/test_api.py::_build_client`_
 
 ### `test_health_check_returns_ok` (function, L73-L78) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_health_check_returns_ok`
@@ -126,6 +127,24 @@
 - **Usage:** _Missing_
 - **Uses:**
   - `calls` -> `backend/app/services/insight_generator.py::GeminiInsightGenerator`
+  - `calls` -> `tests/test_api.py::_build_client`
+- **Used By:** _None_
+
+### `test_predict_lamp_power_branching_boundaries` (function, L185-L202) [MISSING USAGE]
+- **ID:** `tests/test_api.py::test_predict_lamp_power_branching_boundaries`
+- **Signature:** `test_predict_lamp_power_branching_boundaries() -> None`
+- **Description:** Verify POST /api/v1/lamp-power returns 180.0 W for 150.0..500.0 lux and 1.3 W otherwise.
+- **Usage:** _Missing_
+- **Uses:**
+  - `calls` -> `tests/test_api.py::_build_client`
+- **Used By:** _None_
+
+### `test_predict_lamp_power_rejects_invalid_inputs` (function, L205-L216) [MISSING USAGE]
+- **ID:** `tests/test_api.py::test_predict_lamp_power_rejects_invalid_inputs`
+- **Signature:** `test_predict_lamp_power_rejects_invalid_inputs() -> None`
+- **Description:** Verify negative, missing, non-numeric, or extra fields return 422 VALIDATION_ERROR.
+- **Usage:** _Missing_
+- **Uses:**
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 

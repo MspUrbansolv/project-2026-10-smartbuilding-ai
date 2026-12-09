@@ -180,3 +180,37 @@ def test_create_insights_returns_503_when_gemini_api_key_missing() -> None:
     body = response.json()
     assert body["code"] == "LLM_INSIGHT_UNAVAILABLE"
     assert "GEMINI_API_KEY" in body["message"]
+
+
+def test_predict_lamp_power_branching_boundaries() -> None:
+    """Verify POST /api/v1/lamp-power returns 180.0 W for 150.0..500.0 lux and 1.3 W otherwise."""
+    client = _build_client()
+    cases = [
+        (0.0, 1.3),
+        (149.9, 1.3),
+        (150.0, 180.0),
+        (250.5, 180.0),
+        (500.0, 180.0),
+        (500.1, 1.3),
+        (2500.0, 1.3),
+    ]
+    for illuminance, expected in cases:
+        response = client.post("/api/v1/lamp-power", json={"illuminance": illuminance})
+        assert response.status_code == 200
+        body = response.json()
+        assert isinstance(body["lamp_power"], float)
+        assert body["lamp_power"] == expected
+
+
+def test_predict_lamp_power_rejects_invalid_inputs() -> None:
+    """Verify negative, missing, non-numeric, or extra fields return 422 VALIDATION_ERROR."""
+    client = _build_client()
+    for bad_payload in (
+        {"illuminance": -0.1},
+        {},
+        {"illuminance": "bright"},
+        {"illuminance": 250.0, "extra": 1},
+    ):
+        response = client.post("/api/v1/lamp-power", json=bad_payload)
+        assert response.status_code == 422
+        assert response.json()["code"] == "VALIDATION_ERROR"

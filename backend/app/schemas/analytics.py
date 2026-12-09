@@ -135,6 +135,37 @@ class InsightResponse(BaseModel):
     )
 
 
+class LampPowerRequest(BaseModel):
+    """Strict request payload for predicting lamp_power from illuminance (lux).
+
+    Usage: LampPowerRequest(illuminance=250.0)
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    illuminance: float = Field(
+        ...,
+        ge=0.0,
+        allow_inf_nan=False,
+        description="Measured illuminance in lux (must be >= 0.0).",
+    )
+
+
+class LampPowerResponse(BaseModel):
+    """Predicted lamp_power in watts (float) from rule-based illuminance branching.
+
+    Usage: LampPowerResponse(lamp_power=180.0)
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    lamp_power: float = Field(
+        ...,
+        ge=0.0,
+        description="Predicted lamp power in watts.",
+    )
+
+
 class ErrorResponse(BaseModel):
     """Unified non-2xx API error envelope matching .harness/infra/contracts.md.
 
