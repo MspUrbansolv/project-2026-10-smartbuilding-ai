@@ -34,8 +34,13 @@ POINT_DEVICE_MAP: dict[MonitoringPoint, dict[SensorParameter, str]] = {
 
 
 def _format_utc_iso(dt: datetime) -> str:
-    """Format a datetime as an ISO-8601 UTC timestamp ending with 'Z'."""
-    return dt.astimezone(UTC).isoformat().replace("+00:00", "Z")
+    """Format a datetime as ISO-8601 UTC with millisecond precision ending with 'Z'.
+
+    BE rejects timestamps with more than 3 fractional digits, so microseconds
+    are truncated (not rounded) to milliseconds.
+    """
+    truncated = dt.astimezone(UTC).replace(microsecond=(dt.microsecond // 1000) * 1000)
+    return truncated.isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 def _parse_utc_timestamp(raw_ts: object) -> datetime | None:
@@ -128,72 +133,41 @@ class BeApiSensorRepository:
         payload: object,
         device_to_param: Mapping[str, SensorParameter],
     ) -> dict[SensorParameter, list[SensorReading]]:
-        """Map BE /api/v1/telemetry/history JSON payload into sorted SensorReading lists."""
+        """Map BE batch history envelope into sorted SensorReading lists per parameter.
+
+        BE contract: {"statusCode": 200, "data": {"series": [{"deviceId", "metric",
+        "points": [{"ts", "avg", ...}]}]}}. Only `avg` per bucket is used; `avg: null`
+        buckets are skipped so downstream validation fails honestly on gaps.
+        Series outside the requested point's devices are ignored.
+        """
         result: dict[SensorParameter, list[SensorReading]] = {
             param: [] for param in ALL_PARAMETERS
         }
 
-        container: object = payload
-        if isinstance(payload, dict):
-            for key in ("data", "series", "items", "buckets"):
-                if key in payload:
-                    container = payload[key]
-                    break
+        if not isinstance(payload, dict):
+            return result
+        data = payload.get("data")
+        if not isinstance(data, dict):
+            return result
+        raw_series = data.get("series")
+        if not isinstance(raw_series, list):
+            return result
 
-        if isinstance(container, list):
-            for entry in container:
-                if not isinstance(entry, dict):
-                    continue
-                device_id = entry.get("deviceId") or entry.get("device_id")
-                if isinstance(device_id, str) and device_id not in device_to_param:
-                    continue
-
-                buckets = (
-                    entry.get("buckets")
-                    or entry.get("points")
-                    or entry.get("readings")
-                    or entry.get("data")
-                )
-                if isinstance(buckets, list):
-                    param = _resolve_parameter(entry.get("metric"), device_id, device_to_param)
-                    if param is None:
-                        continue
-                    for bucket in buckets:
-                        if isinstance(bucket, dict):
-                            _append_bucket(result, param, bucket)
-                elif isinstance(entry.get("metrics"), dict):
-                    for metric_name, metric_buckets in entry["metrics"].items():
-                        param = _resolve_parameter(metric_name, device_id, device_to_param)
-                        if param is None or not isinstance(metric_buckets, list):
-                            continue
-                        for bucket in metric_buckets:
-                            if isinstance(bucket, dict):
-                                _append_bucket(result, param, bucket)
-                elif "ts" in entry:
-                    param = _resolve_parameter(entry.get("metric"), device_id, device_to_param)
-                    if param is not None:
-                        _append_bucket(result, param, entry)
-        elif isinstance(container, dict):
-            for key, value in container.items():
-                if isinstance(value, dict):
-                    for sub_key, sub_buckets in value.items():
-                        param = _resolve_parameter(sub_key, key, device_to_param)
-                        if param is None or not isinstance(sub_buckets, list):
-                            continue
-                        for bucket in sub_buckets:
-                            if isinstance(bucket, dict):
-                                _append_bucket(result, param, bucket)
-                elif isinstance(value, list):
-                    for bucket in value:
-                        if not isinstance(bucket, dict):
-                            continue
-                        param = _resolve_parameter(
-                            bucket.get("metric") or key,
-                            bucket.get("deviceId") or key,
-                            device_to_param,
-                        )
-                        if param is not None:
-                            _append_bucket(result, param, bucket)
+        for entry in raw_series:
+            if not isinstance(entry, dict):
+                continue
+            device_id = entry.get("deviceId")
+            if not isinstance(device_id, str) or device_id not in device_to_param:
+                continue
+            param = _resolve_parameter(entry.get("metric"), device_id, device_to_param)
+            if param is None:
+                continue
+            raw_points = entry.get("points")
+            if not isinstance(raw_points, list):
+                continue
+            for bucket in raw_points:
+                if isinstance(bucket, dict):
+                    _append_bucket(result, param, bucket)
 
         for param in ALL_PARAMETERS:
             result[param].sort(key=lambda reading: reading.recorded_at)
