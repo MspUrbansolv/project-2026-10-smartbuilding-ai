@@ -30,7 +30,7 @@ def _build_series_payload(
     minutes: int,
     null_offsets: set[int] | None = None,
 ) -> dict[str, object]:
-    """Create a realistic BE /api/v1/telemetry/history response payload."""
+    """Create a BE-shaped /api/v1/telemetry/history envelope (statusCode/data/series/points)."""
     null_set = null_offsets or set()
     devices = POINT_DEVICE_MAP[point]
     metric_specs = [
@@ -38,15 +38,35 @@ def _build_series_payload(
         ("tds_est", devices["tds"], 240.0, 0.25),
         ("turbidity", devices["turbidity"], 1.4, 0.01),
     ]
-    data: list[dict[str, object]] = []
+    series: list[dict[str, object]] = []
     for metric, device_id, base, step in metric_specs:
-        buckets: list[dict[str, object]] = []
+        points: list[dict[str, object]] = []
         for idx in range(minutes + 1):
             ts = (start_time + timedelta(minutes=idx)).isoformat().replace("+00:00", "Z")
             avg_val: float | None = None if idx in null_set else round(base + idx * step, 4)
-            buckets.append({"ts": ts, "avg": avg_val})
-        data.append({"deviceId": device_id, "metric": metric, "buckets": buckets})
-    return {"data": data}
+            points.append(
+                {
+                    "ts": ts,
+                    "avg": avg_val,
+                    "min": avg_val,
+                    "max": avg_val,
+                    "last": avg_val,
+                    "count": 0 if avg_val is None else 1,
+                    "goodPct": 0 if avg_val is None else 100,
+                }
+            )
+        series.append({"deviceId": device_id, "metric": metric, "points": points})
+    return {
+        "statusCode": 200,
+        "message": "ok",
+        "data": {
+            "from": start_time.isoformat().replace("+00:00", "Z"),
+            "to": (start_time + timedelta(minutes=minutes + 1)).isoformat().replace("+00:00", "Z"),
+            "interval": "1m",
+            "source": "api",
+            "series": series,
+        },
+    }
 
 
 @pytest.mark.parametrize(
@@ -88,8 +108,8 @@ def test_be_repository_sends_exact_query_params_headers_and_maps_readings(
     assert req.url.path == "/api/v1/telemetry/history"
     assert req.url.params["deviceIds"] == expected_device_ids
     assert req.url.params["metrics"] == "ph,tds_est,turbidity"
-    assert req.url.params["from"] == "2026-12-11T09:45:00Z"
-    assert req.url.params["to"] == "2026-12-11T10:00:00Z"
+    assert req.url.params["from"] == "2026-12-11T09:45:00.000Z"
+    assert req.url.params["to"] == "2026-12-11T10:00:00.000Z"
     assert req.url.params["interval"] == "1m"
     assert req.headers["X-API-Key"] == "test-be-secret-key"
 
@@ -222,3 +242,79 @@ def test_get_sensor_repository_returns_be_api_repository_from_settings() -> None
     )
     repo = get_sensor_repository(settings=settings)
     assert isinstance(repo, BeApiSensorRepository)
+
+
+def test_parse_payload_matches_real_be_envelope_and_ignores_foreign_series() -> None:
+    """Verify parser reads a verbatim BE envelope, skipping null buckets and foreign devices."""
+    repo = BeApiSensorRepository(base_url="https://be.smartbuilding.local", api_key="k")
+
+    def _point(ts: str, avg: float | None) -> dict[str, object]:
+        filled: dict[str, object] = (
+            {"min": avg, "max": avg, "last": avg, "count": 1, "goodPct": 100}
+            if avg is not None
+            else {"min": None, "max": None, "last": None, "count": 0, "goodPct": 0}
+        )
+        return {"ts": ts, "avg": avg, **filled}
+
+    payload = {
+        "statusCode": 200,
+        "message": "ok",
+        "data": {
+            "from": "2026-12-11T09:45:00.000Z",
+            "to": "2026-12-11T09:48:00.000Z",
+            "interval": "1m",
+            "source": "api",
+            "series": [
+                {
+                    "deviceId": "PH-01",
+                    "metric": "ph",
+                    "points": [
+                        _point("2026-12-11T09:45:00.000Z", 7.1),
+                        _point("2026-12-11T09:46:00.000Z", None),
+                        _point("2026-12-11T09:47:00.000Z", 7.12),
+                    ],
+                },
+                {
+                    "deviceId": "EC-01",
+                    "metric": "tds_est",
+                    "points": [_point("2026-12-11T09:45:00.000Z", 198)],
+                },
+                {
+                    "deviceId": "TB-01",
+                    "metric": "turbidity",
+                    "points": [_point("2026-12-11T09:45:00.000Z", 2.4)],
+                },
+                # Foreign series (wrong point) must be ignored, not merged.
+                {
+                    "deviceId": "PH-02",
+                    "metric": "ph",
+                    "points": [_point("2026-12-11T09:45:00.000Z", 9.9)],
+                },
+            ],
+        },
+    }
+    readings = repo._parse_payload(
+        payload, {"PH-01": "ph", "EC-01": "tds", "TB-01": "turbidity"}
+    )
+
+    assert [(r.value, r.recorded_at.isoformat()) for r in readings["ph"]] == [
+        (7.1, "2026-12-11T09:45:00+00:00"),
+        (7.12, "2026-12-11T09:47:00+00:00"),
+    ]
+    assert [r.value for r in readings["tds"]] == [198.0]
+    assert [r.value for r in readings["turbidity"]] == [2.4]
+
+    # Malformed shapes return empty lists instead of raising.
+    assert all(v == [] for v in repo._parse_payload(None, {}).values())
+    assert all(v == [] for v in repo._parse_payload({"data": {"series": None}}, {}).values())
+    assert all(v == [] for v in repo._parse_payload({"data": []}, {}).values())
+
+
+def test_format_utc_iso_truncates_to_milliseconds_for_be() -> None:
+    """Verify from/to params use millisecond precision (BE rejects microseconds)."""
+    from backend.app.repositories.sensor_repository import _format_utc_iso
+
+    micro = datetime(2026, 12, 11, 9, 45, 39, 872429, tzinfo=UTC)
+    assert _format_utc_iso(micro) == "2026-12-11T09:45:39.872Z"
+    sharp = datetime(2026, 12, 11, 10, 0, 0, tzinfo=UTC)
+    assert _format_utc_iso(sharp) == "2026-12-11T10:00:00.000Z"
