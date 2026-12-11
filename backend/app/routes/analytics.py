@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, Query
 
 from backend.app.dependencies import get_analytics_service
@@ -14,6 +16,7 @@ from backend.app.schemas.analytics import (
     InsightResponse,
     LampPowerRequest,
     LampPowerResponse,
+    MonitoringPoint,
 )
 from backend.app.services.analytics_service import AnalyticsService
 
@@ -35,34 +38,48 @@ def health_check() -> HealthResponse:
 
 @router.get(
     "/readings/recent",
+    responses={503: {"model": ErrorResponse}},
     summary="Fetch recent sensor readings for temporary monitoring UI",
 )
 def get_recent_readings(
+    point: Annotated[
+        MonitoringPoint,
+        Query(
+            ...,
+            description="Monitoring point identifier (titik-1, titik-2, titik-3, inlet, outlet).",
+        ),
+    ],
     minutes: int = Query(default=60, ge=5, le=1080),
     service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008
 ) -> dict[str, object]:
-    """Return recent pH, TDS, and turbidity readings for the temporary monitor dashboard.
+    """Return recent pH, TDS, and turbidity readings for the requested monitoring point.
 
-    Usage: GET /api/v1/readings/recent?minutes=60
+    Usage: GET /api/v1/readings/recent?point=titik-1&minutes=60
     """
-    return service.get_recent_readings(minutes=minutes)
+    return service.get_recent_readings(point=point, minutes=minutes)
 
 
 @router.post(
     "/forecast",
     response_model=ForecastResponse,
-    responses={422: {"model": ErrorResponse}},
+    responses={
+        422: {"model": ErrorResponse},
+        503: {"model": ErrorResponse},
+    },
     summary="Forecast pH, TDS, and turbidity using Damped Holt's",
 )
 def create_forecast(
     payload: ForecastRequest,
     service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008
 ) -> ForecastResponse:
-    """Forecast pH, TDS, and turbidity at reference_time + horizon_minutes (Phase 1: public).
+    """Forecast pH, TDS, and turbidity at reference_time + horizon_minutes for a point.
 
-    Usage: POST /api/v1/forecast with {"horizon_minutes": 60}
+    Usage: POST /api/v1/forecast with {"horizon_minutes": 60, "point": "titik-1"}
     """
-    return service.generate_forecast(horizon_minutes=payload.horizon_minutes)
+    return service.generate_forecast(
+        horizon_minutes=payload.horizon_minutes,
+        point=payload.point,
+    )
 
 
 @router.post(

@@ -2,7 +2,7 @@
 # Domain Map: tests
 
 - **Root:** `tests`
-- **Symbols:** 25
+- **Symbols:** 32
 
 ## `tests/test_api.py`
 
@@ -44,15 +44,15 @@
   - `calls` -> `backend/app/repositories/sensor_repository.py::CsvMockSensorRepository`
   - `calls` -> `backend/app/services/analytics_service.py::AnalyticsService`
 - **Used By:**
-  - `calls` -> `tests/test_api.py::test_create_forecast_rejects_invalid_horizon_and_extra_fields`
+  - `calls` -> `tests/test_api.py::test_create_forecast_rejects_invalid_horizon_point_and_extra_fields`
   - `calls` -> `tests/test_api.py::test_create_forecast_returns_exact_error_when_disconnected_or_sparse`
   - `calls` -> `tests/test_api.py::test_create_forecast_success_across_min_mid_and_max_horizons`
   - `calls` -> `tests/test_api.py::test_create_insights_current_day_and_hour_range`
   - `calls` -> `tests/test_api.py::test_create_insights_rejects_invalid_hour_range`
   - `calls` -> `tests/test_api.py::test_create_insights_returns_503_when_gemini_api_key_missing`
   - `calls` -> `tests/test_api.py::test_create_insights_uses_available_data_when_sparse_or_disconnected`
-  - `calls` -> `tests/test_api.py::test_health_check_returns_ok`
-  - _... +2 more — run `query_graph.py impact --target tests/test_api.py::_build_client`_
+  - `calls` -> `tests/test_api.py::test_get_recent_readings_requires_valid_point`
+  - _... +3 more — run `query_graph.py impact --target tests/test_api.py::_build_client`_
 
 ### `test_health_check_returns_ok` (function, L73-L78) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_health_check_returns_ok`
@@ -63,7 +63,7 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_create_forecast_success_across_min_mid_and_max_horizons` (function, L81-L97) [MISSING USAGE]
+### `test_create_forecast_success_across_min_mid_and_max_horizons` (function, L81-L100) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_create_forecast_success_across_min_mid_and_max_horizons`
 - **Signature:** `test_create_forecast_success_across_min_mid_and_max_horizons() -> None`
 - **Description:** Verify POST /api/v1/forecast supports 5, 60, and 360 min using the dedicated CSV file.
@@ -72,16 +72,16 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_create_forecast_rejects_invalid_horizon_and_extra_fields` (function, L100-L112) [MISSING USAGE]
-- **ID:** `tests/test_api.py::test_create_forecast_rejects_invalid_horizon_and_extra_fields`
-- **Signature:** `test_create_forecast_rejects_invalid_horizon_and_extra_fields() -> None`
-- **Description:** Verify horizons outside [5, 360] and forbidden extra fields return 422 VALIDATION_ERROR.
+### `test_create_forecast_rejects_invalid_horizon_point_and_extra_fields` (function, L103-L117) [MISSING USAGE]
+- **ID:** `tests/test_api.py::test_create_forecast_rejects_invalid_horizon_point_and_extra_fields`
+- **Signature:** `test_create_forecast_rejects_invalid_horizon_point_and_extra_fields() -> None`
+- **Description:** Verify invalid horizon, missing/invalid point, and extra fields return 422.
 - **Usage:** _Missing_
 - **Uses:**
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_create_forecast_returns_exact_error_when_disconnected_or_sparse` (function, L115-L124) [MISSING USAGE]
+### `test_create_forecast_returns_exact_error_when_disconnected_or_sparse` (function, L120-L132) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_create_forecast_returns_exact_error_when_disconnected_or_sparse`
 - **Signature:** `test_create_forecast_returns_exact_error_when_disconnected_or_sparse() -> None`
 - **Description:** Verify disconnected and sparse mock scenarios return 422 'Not enough data / disconnected'.
@@ -90,7 +90,16 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_create_insights_current_day_and_hour_range` (function, L127-L145) [MISSING USAGE]
+### `test_get_recent_readings_requires_valid_point` (function, L135-L150) [MISSING USAGE]
+- **ID:** `tests/test_api.py::test_get_recent_readings_requires_valid_point`
+- **Signature:** `test_get_recent_readings_requires_valid_point() -> None`
+- **Description:** Verify GET /api/v1/readings/recent accepts valid point and rejects missing/invalid point.
+- **Usage:** _Missing_
+- **Uses:**
+  - `calls` -> `tests/test_api.py::_build_client`
+- **Used By:** _None_
+
+### `test_create_insights_current_day_and_hour_range` (function, L153-L174) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_create_insights_current_day_and_hour_range`
 - **Signature:** `test_create_insights_current_day_and_hour_range() -> None`
 - **Description:** Verify POST /api/v1/insights supports current_day and hour_range with 3 paragraphs.
@@ -100,7 +109,7 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_create_insights_uses_available_data_when_sparse_or_disconnected` (function, L148-L156) [MISSING USAGE]
+### `test_create_insights_uses_available_data_when_sparse_or_disconnected` (function, L177-L188) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_create_insights_uses_available_data_when_sparse_or_disconnected`
 - **Signature:** `test_create_insights_uses_available_data_when_sparse_or_disconnected() -> None`
 - **Description:** Verify POST /api/v1/insights still succeeds using available data when sparse/disconnected.
@@ -110,7 +119,7 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_create_insights_rejects_invalid_hour_range` (function, L159-L170) [MISSING USAGE]
+### `test_create_insights_rejects_invalid_hour_range` (function, L191-L203) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_create_insights_rejects_invalid_hour_range`
 - **Signature:** `test_create_insights_rejects_invalid_hour_range() -> None`
 - **Description:** Verify invalid hour_range combinations return 422 VALIDATION_ERROR.
@@ -120,7 +129,7 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_create_insights_returns_503_when_gemini_api_key_missing` (function, L173-L182) [MISSING USAGE]
+### `test_create_insights_returns_503_when_gemini_api_key_missing` (function, L206-L218) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_create_insights_returns_503_when_gemini_api_key_missing`
 - **Signature:** `test_create_insights_returns_503_when_gemini_api_key_missing() -> None`
 - **Description:** Verify missing GEMINI_API_KEY yields HTTP 503 LLM_INSIGHT_UNAVAILABLE safely.
@@ -130,7 +139,7 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_predict_lamp_power_branching_boundaries` (function, L185-L202) [MISSING USAGE]
+### `test_predict_lamp_power_branching_boundaries` (function, L221-L238) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_predict_lamp_power_branching_boundaries`
 - **Signature:** `test_predict_lamp_power_branching_boundaries() -> None`
 - **Description:** Verify POST /api/v1/lamp-power returns 180.0 W for 150.0..500.0 lux and 1.3 W otherwise.
@@ -139,13 +148,90 @@
   - `calls` -> `tests/test_api.py::_build_client`
 - **Used By:** _None_
 
-### `test_predict_lamp_power_rejects_invalid_inputs` (function, L205-L216) [MISSING USAGE]
+### `test_predict_lamp_power_rejects_invalid_inputs` (function, L241-L252) [MISSING USAGE]
 - **ID:** `tests/test_api.py::test_predict_lamp_power_rejects_invalid_inputs`
 - **Signature:** `test_predict_lamp_power_rejects_invalid_inputs() -> None`
 - **Description:** Verify negative, missing, non-numeric, or extra fields return 422 VALIDATION_ERROR.
 - **Usage:** _Missing_
 - **Uses:**
   - `calls` -> `tests/test_api.py::_build_client`
+- **Used By:** _None_
+
+## `tests/test_be_repository.py`
+
+### `_build_series_payload` (function, L27-L49) [MISSING USAGE]
+- **ID:** `tests/test_be_repository.py::_build_series_payload`
+- **Signature:** `_build_series_payload(
+    point: MonitoringPoint,
+    start_time: datetime,
+    minutes: int,
+    null_offsets: set[int] | None = None,
+) -> dict[str, object]`
+- **Description:** Create a realistic BE /api/v1/telemetry/history response payload.
+- **Usage:** _Missing_
+- **Uses:** _None_
+- **Used By:**
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap`
+
+### `test_be_repository_sends_exact_query_params_headers_and_maps_readings` (function, L52-L102) [MISSING USAGE]
+- **ID:** `tests/test_be_repository.py::test_be_repository_sends_exact_query_params_headers_and_maps_readings`
+- **Signature:** `test_be_repository_sends_exact_query_params_headers_and_maps_readings(
+    point: MonitoringPoint,
+    expected_device_ids: str,
+) -> None`
+- **Description:** Verify BeApiSensorRepository sends 1 GET request with exact deviceIds, metrics, and key.
+- **Usage:** _Missing_
+- **Uses:**
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings`
+- **Used By:** _None_
+
+### `test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap` (function, L105-L145) [MISSING USAGE]
+- **ID:** `tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap`
+- **Signature:** `test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap() -> None`
+- **Description:** Verify avg: null buckets are skipped without interpolation so gaps trigger 422.
+- **Usage:** _Missing_
+- **Uses:**
+  - `calls` -> `backend/app/main.py::create_app`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings`
+  - `calls` -> `backend/app/services/analytics_service.py::AnalyticsService`
+  - `calls` -> `tests/test_be_repository.py::_build_series_payload`
+- **Used By:** _None_
+
+### `test_be_repository_end_to_end_forecast_success_with_mocked_http` (function, L148-L176) [MISSING USAGE]
+- **ID:** `tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http`
+- **Signature:** `test_be_repository_end_to_end_forecast_success_with_mocked_http() -> None`
+- **Description:** Verify POST /api/v1/forecast succeeds end-to-end when BE returns continuous 1m buckets.
+- **Usage:** _Missing_
+- **Uses:**
+  - `calls` -> `backend/app/main.py::create_app`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository`
+  - `calls` -> `backend/app/services/analytics_service.py::AnalyticsService`
+  - `calls` -> `tests/test_be_repository.py::_build_series_payload`
+- **Used By:** _None_
+
+### `test_be_repository_upstream_errors_return_503_without_leaking_api_key` (function, L179-L213) [MISSING USAGE]
+- **ID:** `tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key`
+- **Signature:** `test_be_repository_upstream_errors_return_503_without_leaking_api_key() -> None`
+- **Description:** Verify BE HTTP errors, timeouts, and missing URL raise 503 safely without leaking key.
+- **Usage:** _Missing_
+- **Uses:**
+  - `calls` -> `backend/app/main.py::create_app`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings`
+  - `calls` -> `backend/app/services/analytics_service.py::AnalyticsService`
+- **Used By:** _None_
+
+### `test_get_sensor_repository_returns_be_api_repository_from_settings` (function, L216-L224) [MISSING USAGE]
+- **ID:** `tests/test_be_repository.py::test_get_sensor_repository_returns_be_api_repository_from_settings`
+- **Signature:** `test_get_sensor_repository_returns_be_api_repository_from_settings() -> None`
+- **Description:** Verify production DI provider returns BeApiSensorRepository configured from Settings.
+- **Usage:** _Missing_
+- **Uses:**
+  - `calls` -> `backend/app/config.py::Settings`
+  - `calls` -> `backend/app/dependencies.py::get_sensor_repository`
 - **Used By:** _None_
 
 ## `tests/test_model_analytics.py`

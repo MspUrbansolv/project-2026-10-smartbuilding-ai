@@ -6,7 +6,7 @@
 
 ## `backend/app/routes/analytics.py`
 
-### `health_check` (endpoint, L23-L33)
+### `health_check` (endpoint, L26-L36)
 - **ID:** `backend/app/routes/analytics.py::health_check`
 - **Signature:** `health_check() -> HealthResponse`
 - **Description:** Return service liveness status for health probes.
@@ -16,33 +16,35 @@
   - `validates_with` -> `backend/app/schemas/analytics.py::HealthResponse`
 - **Used By:** _None_
 
-### `get_recent_readings` (endpoint, L36-L48)
+### `get_recent_readings` (endpoint, L39-L59)
 - **ID:** `backend/app/routes/analytics.py::get_recent_readings`
 - **Signature:** `get_recent_readings(
-    minutes: int = Query(default=60, ge=5, le=1080),
-    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008
-) -> ...`
-- **Description:** Return recent pH, TDS, and turbidity readings for the temporary monitor dashboard.
-- **Usage:** `GET /api/v1/readings/recent?minutes=60`
+    point: Annotated[
+        MonitoringPoint,
+        Query(
+            ...,
+            description="Monitoring point identifier (tit...`
+- **Description:** Return recent pH, TDS, and turbidity readings for the requested monitoring point.
+- **Usage:** `GET /api/v1/readings/recent?point=titik-1&minutes=60`
 - **Uses:**
   - `calls` -> `backend/app/services/analytics_service.py::AnalyticsService.get_recent_readings`
 - **Used By:** _None_
 
-### `create_forecast` (endpoint, L51-L65)
+### `create_forecast` (endpoint, L62-L82)
 - **ID:** `backend/app/routes/analytics.py::create_forecast`
 - **Signature:** `create_forecast(
     payload: ForecastRequest,
     service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008
 ) -> ForecastResponse`
-- **Description:** Forecast pH, TDS, and turbidity at reference_time + horizon_minutes (Phase 1: public).
-- **Usage:** `POST /api/v1/forecast with {"horizon_minutes": 60}`
+- **Description:** Forecast pH, TDS, and turbidity at reference_time + horizon_minutes for a point.
+- **Usage:** `POST /api/v1/forecast with {"horizon_minutes": 60, "point": "titik-1"}`
 - **Uses:**
   - `calls` -> `backend/app/services/analytics_service.py::AnalyticsService.generate_forecast`
   - `validates_with` -> `backend/app/schemas/analytics.py::ForecastRequest`
   - `validates_with` -> `backend/app/schemas/analytics.py::ForecastResponse`
 - **Used By:** _None_
 
-### `create_insights` (endpoint, L68-L85)
+### `create_insights` (endpoint, L85-L102)
 - **ID:** `backend/app/routes/analytics.py::create_insights`
 - **Signature:** `create_insights(
     payload: InsightRequest,
@@ -56,7 +58,7 @@
   - `validates_with` -> `backend/app/schemas/analytics.py::InsightResponse`
 - **Used By:** _None_
 
-### `predict_lamp_power` (endpoint, L88-L100)
+### `predict_lamp_power` (endpoint, L105-L117)
 - **ID:** `backend/app/routes/analytics.py::predict_lamp_power`
 - **Signature:** `predict_lamp_power(payload: LampPowerRequest) -> LampPowerResponse`
 - **Description:** Predict lamp_power (W) from illuminance (lux) using threshold branching.

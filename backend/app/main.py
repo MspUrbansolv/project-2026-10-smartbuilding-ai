@@ -10,7 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from backend.app.config import get_settings
-from backend.app.exceptions import InsightGenerationError
+from backend.app.exceptions import InsightGenerationError, TelemetryUpstreamError
 from backend.app.routes.analytics import router as analytics_router
 from backend.app.schemas.analytics import ErrorResponse
 from model.app.types import InsufficientOrDisconnectedDataError
@@ -78,6 +78,22 @@ def create_app() -> FastAPI:
         """Translate Gemini API failures or missing configuration into HTTP 503."""
         envelope = ErrorResponse(
             code="LLM_INSIGHT_UNAVAILABLE",
+            message=exc.message,
+            details=exc.details,
+        )
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content=envelope.model_dump(mode="json"),
+        )
+
+    @application.exception_handler(TelemetryUpstreamError)
+    async def handle_telemetry_upstream_error(
+        _request: Request,
+        exc: TelemetryUpstreamError,
+    ) -> JSONResponse:
+        """Translate BE telemetry API failures or missing configuration into HTTP 503."""
+        envelope = ErrorResponse(
+            code="BE_TELEMETRY_UNAVAILABLE",
             message=exc.message,
             details=exc.details,
         )

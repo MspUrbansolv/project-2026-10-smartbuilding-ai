@@ -14,6 +14,8 @@ from model.app.types import (
     SensorParameter,
 )
 
+MonitoringPoint = Literal["titik-1", "titik-2", "titik-3", "inlet", "outlet"]
+
 
 class HealthResponse(BaseModel):
     """Health check response payload confirming API liveness.
@@ -27,9 +29,9 @@ class HealthResponse(BaseModel):
 
 
 class ForecastRequest(BaseModel):
-    """Strict request payload specifying forecast horizon in minutes (5 to 360).
+    """Strict request payload specifying forecast horizon (5 to 360 min) and monitoring point.
 
-    Usage: ForecastRequest(horizon_minutes=60)
+    Usage: ForecastRequest(horizon_minutes=60, point="titik-1")
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -40,16 +42,24 @@ class ForecastRequest(BaseModel):
         le=MAX_HORIZON_MINUTES,
         description="Forecast horizon in minutes ahead (minimum 5, maximum 360).",
     )
+    point: MonitoringPoint = Field(
+        ...,
+        description="Monitoring point identifier (titik-1, titik-2, titik-3, inlet, outlet).",
+    )
 
 
 class InsightRequest(BaseModel):
     """Strict request payload for historical Gemini insights (current day or hourly range).
 
-    Usage: InsightRequest(mode="hour_range", start_hour=8, end_hour=12)
+    Usage: InsightRequest(point="titik-1", mode="hour_range", start_hour=8, end_hour=12)
     """
 
     model_config = ConfigDict(extra="forbid")
 
+    point: MonitoringPoint = Field(
+        ...,
+        description="Monitoring point identifier (titik-1, titik-2, titik-3, inlet, outlet).",
+    )
     mode: Literal["current_day", "hour_range"] = Field(
         default="current_day",
         description="Insight window mode: all data collected today or a specific hourly range.",

@@ -9,7 +9,12 @@ import pandas as pd
 
 from backend.app.exceptions import InsightGenerationError
 from backend.app.repositories.sensor_repository import SensorReadingRepository
-from backend.app.schemas.analytics import ForecastResponse, InsightRequest, InsightResponse
+from backend.app.schemas.analytics import (
+    ForecastResponse,
+    InsightRequest,
+    InsightResponse,
+    MonitoringPoint,
+)
 from backend.app.services.insight_generator import (
     InsightGenerator,
     format_insight_paragraphs,
@@ -48,6 +53,7 @@ class AnalyticsService:
     def _fetch_validate_and_forecast(
         self,
         horizon_minutes: int,
+        point: MonitoringPoint,
     ) -> tuple[
         datetime,
         datetime,
@@ -62,10 +68,11 @@ class AnalyticsService:
         lookback_minutes = compute_lookback_minutes(horizon_minutes)
         window_start = reference_time - timedelta(minutes=lookback_minutes)
 
-        # Fetch from database/repository FIRST, then validate sufficiency & continuity.
+        # Fetch from BE/repository FIRST, then validate sufficiency & continuity.
         raw_readings = self._repository.fetch_readings(
             start_time=window_start,
             end_time=reference_time,
+            point=point,
         )
         aligned_series = validate_all_parameters(
             readings_by_param=raw_readings,
@@ -81,11 +88,12 @@ class AnalyticsService:
 
     def get_recent_readings(
         self,
+        point: MonitoringPoint,
         minutes: int = 60,
     ) -> dict[str, object]:
-        """Fetch recent raw readings for temporary dashboard monitoring.
+        """Fetch recent raw readings for a monitoring point.
 
-        Usage: recent = service.get_recent_readings(minutes=60)
+        Usage: recent = service.get_recent_readings(point="titik-1", minutes=60)
         """
         now_utc = self._clock().astimezone(UTC)
         reference_time = ceil_to_minute(now_utc)
@@ -93,8 +101,10 @@ class AnalyticsService:
         raw_readings = self._repository.fetch_readings(
             start_time=window_start,
             end_time=reference_time,
+            point=point,
         )
         return {
+            "point": point,
             "reference_time": reference_time.isoformat(),
             "minutes": minutes,
             "sensors": {
@@ -106,13 +116,17 @@ class AnalyticsService:
             },
         }
 
-    def generate_forecast(self, horizon_minutes: int) -> ForecastResponse:
+    def generate_forecast(
+        self,
+        horizon_minutes: int,
+        point: MonitoringPoint,
+    ) -> ForecastResponse:
         """Fetch sensor history, validate continuity, and return target-time forecasts.
 
-        Usage: response = service.generate_forecast(horizon_minutes=60)
+        Usage: response = service.generate_forecast(horizon_minutes=60, point="titik-1")
         """
         generated_at, reference_time, target_timestamp, _, predictions = (
-            self._fetch_validate_and_forecast(horizon_minutes)
+            self._fetch_validate_and_forecast(horizon_minutes=horizon_minutes, point=point)
         )
         return ForecastResponse(
             horizon_minutes=horizon_minutes,
@@ -150,6 +164,7 @@ class AnalyticsService:
         raw_readings = self._repository.fetch_readings(
             start_time=window_start,
             end_time=window_end,
+            point=request.point,
         )
         contexts = build_all_historical_insight_contexts(
             readings_by_param=raw_readings,

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T04:29:33Z",
-  "git_head": "357258b",
+  "generated_at": "2026-12-11T04:13:05Z",
+  "git_head": "f686003",
   "file_stats": {
     "backend/app/__init__.py": {
       "mtime_ns": 1796722440388805074,
@@ -9,34 +9,34 @@
       "sha256": "6c2087fd63ade16c313c8c3fdc5dc854510bfc8f269dac25c898741eb31bd84e"
     },
     "backend/app/config.py": {
-      "mtime_ns": 1796724978554441281,
-      "size": 2038,
-      "sha256": "e50443fc8574323343f19c46199545bd5b6e378ba47af67f9a49fe0fc7a596e1"
+      "mtime_ns": 1796962230248391216,
+      "size": 2143,
+      "sha256": "d00f3b796efc09ea09fd34582612468197b051f09cf9454a6a55ec64b9f8f2cd"
     },
     "backend/app/dependencies.py": {
-      "mtime_ns": 1796722440980798535,
-      "size": 1945,
-      "sha256": "9adf66fc1ee42df583d7c1fe9dca07d64a36eebc6bc20f16c59b05ae353d545e"
+      "mtime_ns": 1796962299068802502,
+      "size": 2001,
+      "sha256": "5ed133a622ef2e89221fd90d769ae9ecdb2e736bfcac024ddec8089fa62054a2"
     },
     "backend/app/exceptions.py": {
-      "mtime_ns": 1796722442920777114,
-      "size": 640,
-      "sha256": "950028918fd18c9055586e3329b9bc325a6a7dfdeda128630ca4701c61bf1743"
+      "mtime_ns": 1796962252436537139,
+      "size": 1124,
+      "sha256": "0254b9fdee19b3565c56166eb84b280948efd246fe6d0e036f21f7df52d6f466"
     },
     "backend/app/main.py": {
-      "mtime_ns": 1796790561366817992,
-      "size": 3892,
-      "sha256": "340db602350c00c5d6e0d59f9830f92b8e512763c4abac7a6682bebbb1b3df66"
+      "mtime_ns": 1796962252444537189,
+      "size": 4509,
+      "sha256": "390b60b7e22a606beaa3ab3eadc2ef230ce1a48117f82deaa610e1345d4c98b9"
     },
     "backend/app/repositories/__init__.py": {
-      "mtime_ns": 1796722443676768767,
-      "size": 312,
-      "sha256": "9b1cb5dddaaafa571803c2d937a7e0c1e7b3528fb727f0dd97cf1d5f050b83f5"
+      "mtime_ns": 1796962299056802440,
+      "size": 430,
+      "sha256": "52c54aae9bf93d51ec215e270c5df588585dc993e79fd8745456a5a4dcec049a"
     },
     "backend/app/repositories/sensor_repository.py": {
-      "mtime_ns": 1796722444036764793,
-      "size": 4121,
-      "sha256": "a4e7ecd3591e79f0c2d60a77aae383f4d0c4dd289450e9fa440df4efeed9b5d7"
+      "mtime_ns": 1796962299048802399,
+      "size": 13415,
+      "sha256": "19c7778544562b50497d5cff58ce59967babc52e547a5c69df7e20e2a3c8a01e"
     },
     "backend/app/routes/__init__.py": {
       "mtime_ns": 1796722444336761481,
@@ -44,19 +44,19 @@
       "sha256": "d991bf662713e3d6c24c51a2e2420f671e0c6bb905d32a64ac76d6d6c06be23b"
     },
     "backend/app/routes/analytics.py": {
-      "mtime_ns": 1796790321965658993,
-      "size": 3134,
-      "sha256": "dc8516a8b5818dea9672a47f514500ad009607225734edfe069dd7a27e01f306"
+      "mtime_ns": 1796962354972907075,
+      "size": 3566,
+      "sha256": "1d25281a229ee6ca094d92c114e797259010f6e15edf52f3a450c518f0ee2683"
     },
     "backend/app/schemas/__init__.py": {
-      "mtime_ns": 1796724104599440692,
+      "mtime_ns": 1796961852521659508,
       "size": 412,
       "sha256": "6d2d7924042e5f2b4d8f1e4df100214ec41e9c726893eb5f765f486b2a6898d4"
     },
     "backend/app/schemas/analytics.py": {
-      "mtime_ns": 1796790321957658955,
-      "size": 5333,
-      "sha256": "9e42a098e2bbac8f936c0c62594ff5277fd0048f3a39ff8f614b9d16ba27c3c0"
+      "mtime_ns": 1796962252424537064,
+      "size": 5760,
+      "sha256": "3f7cdb306ccb3a6cbbb7da92389bbc86b151b8e76d40ca0f3f886ec9dbd98849"
     },
     "backend/app/services/__init__.py": {
       "mtime_ns": 1796722446700735389,
@@ -64,9 +64,9 @@
       "sha256": "9861f8ee5b5060b63f453b0134475b1df9401d9e4f70910e1aa015d56335984d"
     },
     "backend/app/services/analytics_service.py": {
-      "mtime_ns": 1796724279933639180,
-      "size": 6615,
-      "sha256": "560f3fce14b3bd39aee373c883ba5fcb4f3d7e177d149e2b8b0f1eac7568a7e7"
+      "mtime_ns": 1796962299060802460,
+      "size": 6928,
+      "sha256": "ddab1880fc62c2508a3a1c22476ed961d020e7b7fefd65961c319321b0e9cca1"
     },
     "backend/app/services/insight_generator.py": {
       "mtime_ns": 1796724978622440579,
@@ -99,9 +99,9 @@
       "sha256": "0b9f98cd5348107e46afb0e9c05785790b02a3dd6b49b8d5a5adaa49d5b1d240"
     },
     "pyproject.toml": {
-      "mtime_ns": 1796722532975787865,
-      "size": 1082,
-      "sha256": "54af99d6a4f3a2045207c2f9c3e0f315a708219d2770a3e4babcc07f308bef1d"
+      "mtime_ns": 1796962230256391272,
+      "size": 1103,
+      "sha256": "516c87099f6ad348a1121175d084f1a5a40ec7a6ad6c705d3ed614014d1a11db"
     },
     "tests/__init__.py": {
       "mtime_ns": 1796722533063786903,
@@ -109,9 +109,14 @@
       "sha256": "3fcc65ab15ab125d92fceca3bded954c4eff6b3f11555d7665d346276b38e404"
     },
     "tests/test_api.py": {
-      "mtime_ns": 1796790329677696076,
-      "size": 8964,
-      "sha256": "84cd15a94228a631aeca821e5491a3f7bf798e70d097479a92c6fe1baf5131c9"
+      "mtime_ns": 1796962339200997037,
+      "size": 10329,
+      "sha256": "05a55c25dcaecb9205966835f16fea973ef6ec5492c4dd6915bdf9929ec4721e"
+    },
+    "tests/test_be_repository.py": {
+      "mtime_ns": 1796962339208997074,
+      "size": 8463,
+      "sha256": "6a16c59f24362cbaf40661944c1321520345f87e18e13e46d666a015773f29b5"
     },
     "tests/test_model_analytics.py": {
       "mtime_ns": 1796724280909629144,
@@ -250,7 +255,7 @@
       "path": "backend/app/config.py",
       "line_range": [
         1,
-        68
+        73
       ],
       "exported": true,
       "signature": "backend/app/config.py",
@@ -268,7 +273,7 @@
       "path": "backend/app/config.py",
       "line_range": [
         12,
-        57
+        62
       ],
       "exported": true,
       "signature": "class Settings(BaseSettings)",
@@ -288,8 +293,8 @@
       "domain": "backend",
       "path": "backend/app/config.py",
       "line_range": [
-        60,
-        66
+        65,
+        71
       ],
       "exported": true,
       "signature": "get_settings() -> Settings",
@@ -309,7 +314,7 @@
       "path": "backend/app/dependencies.py",
       "line_range": [
         1,
-        60
+        61
       ],
       "exported": true,
       "signature": "backend/app/dependencies.py",
@@ -330,8 +335,8 @@
       "domain": "backend",
       "path": "backend/app/dependencies.py",
       "line_range": [
-        47,
-        58
+        48,
+        59
       ],
       "exported": true,
       "signature": "get_analytics_service(\n    repository: SensorReadingRepository = Depends(get_sensor_repository),  # noqa: B008\n    insight_generator: InsightGenerator = Depe...",
@@ -350,8 +355,8 @@
       "domain": "backend",
       "path": "backend/app/dependencies.py",
       "line_range": [
-        32,
-        44
+        33,
+        45
       ],
       "exported": true,
       "signature": "get_insight_generator(\n    settings: Settings = Depends(get_settings),  # noqa: B008\n) -> InsightGenerator",
@@ -369,14 +374,15 @@
       "path": "backend/app/dependencies.py",
       "line_range": [
         19,
-        29
+        30
       ],
       "exported": true,
       "signature": "get_sensor_repository(\n    settings: Settings = Depends(get_settings),  # noqa: B008\n) -> SensorReadingRepository",
-      "description": "Provide the configured Phase 1 CSV-backed mock sensor reading repository.",
+      "description": "Provide the configured Phase 2 BE REST API sensor reading repository.",
       "usage": "Used internally via FastAPI Depends(get_sensor_repository).",
       "capabilities": [
-        "database"
+        "database",
+        "http-client"
       ],
       "doc_status": "documented",
       "dynamic_calls": false
@@ -389,7 +395,7 @@
       "path": "backend/app/exceptions.py",
       "line_range": [
         1,
-        23
+        39
       ],
       "exported": true,
       "signature": "backend/app/exceptions.py",
@@ -442,6 +448,45 @@
       "dynamic_calls": false
     },
     {
+      "id": "backend/app/exceptions.py::TelemetryUpstreamError",
+      "kind": "class",
+      "name": "TelemetryUpstreamError",
+      "domain": "backend",
+      "path": "backend/app/exceptions.py",
+      "line_range": [
+        24,
+        37
+      ],
+      "exported": true,
+      "signature": "class TelemetryUpstreamError(Exception)",
+      "description": "Raised when the BE telemetry REST API is unconfigured, times out, or returns an error.",
+      "usage": "raise TelemetryUpstreamError(\"BE telemetry API unavailable\")",
+      "capabilities": [
+        "date-time",
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/exceptions.py::TelemetryUpstreamError.__init__",
+      "kind": "function",
+      "name": "TelemetryUpstreamError.__init__",
+      "domain": "backend",
+      "path": "backend/app/exceptions.py",
+      "line_range": [
+        30,
+        37
+      ],
+      "exported": false,
+      "signature": "TelemetryUpstreamError.__init__(\n        self,\n        message: str = \"Unable to fetch historical telemetry from BE API\",\n        details: dict[str, Any] | N...",
+      "description": "",
+      "usage": "",
+      "capabilities": [],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
       "id": "backend/app/main.py",
       "kind": "file",
       "name": "main.py",
@@ -449,7 +494,7 @@
       "path": "backend/app/main.py",
       "line_range": [
         1,
-        112
+        128
       ],
       "exported": true,
       "signature": "backend/app/main.py",
@@ -470,7 +515,7 @@
       "path": "backend/app/main.py",
       "line_range": [
         21,
-        108
+        124
       ],
       "exported": true,
       "signature": "create_app() -> FastAPI",
@@ -491,14 +536,15 @@
       "path": "backend/app/repositories/__init__.py",
       "line_range": [
         1,
-        15
+        19
       ],
       "exported": true,
       "signature": "backend/app/repositories/__init__.py",
-      "description": "Exported repository protocols and Phase 1 CSV mock data implementation.",
+      "description": "Exported repository protocols, Phase 2 BE API adapter, and Phase 1 CSV mock repository.",
       "usage": "",
       "capabilities": [
-        "database"
+        "database",
+        "http-client"
       ],
       "doc_status": "missing_usage",
       "dynamic_calls": false
@@ -511,16 +557,102 @@
       "path": "backend/app/repositories/sensor_repository.py",
       "line_range": [
         1,
-        121
+        356
       ],
       "exported": true,
       "signature": "backend/app/repositories/sensor_repository.py",
-      "description": "Repository protocol and Phase 1 CSV-backed mock sensor data repository.",
+      "description": "Repository protocol, Phase 2 BE REST API adapter, and Phase 1 CSV mock repository.",
       "usage": "",
       "capabilities": [
-        "database"
+        "database",
+        "http-client"
       ],
       "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository",
+      "kind": "class",
+      "name": "BeApiSensorRepository",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        108,
+        264
+      ],
+      "exported": true,
+      "signature": "class BeApiSensorRepository",
+      "description": "Phase 2 production repository pulling 1-minute telemetry history from BE REST API.",
+      "usage": "repo = BeApiSensorRepository(base_url=\"https://be.example.com\", api_key=\"...\")",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.__init__",
+      "kind": "function",
+      "name": "BeApiSensorRepository.__init__",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        114,
+        124
+      ],
+      "exported": false,
+      "signature": "BeApiSensorRepository.__init__(\n        self,\n        base_url: str,\n        api_key: str,\n        timeout_seconds: float = 15.0,\n        client: httpx.Clien...",
+      "description": "",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "missing_doc",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository._parse_payload",
+      "kind": "function",
+      "name": "BeApiSensorRepository._parse_payload",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        126,
+        201
+      ],
+      "exported": false,
+      "signature": "BeApiSensorRepository._parse_payload(\n        self,\n        payload: object,\n        device_to_param: Mapping[str, SensorParameter],\n    ) -> dict[SensorPara...",
+      "description": "Map BE /api/v1/telemetry/history JSON payload into sorted SensorReading lists.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings",
+      "kind": "function",
+      "name": "BeApiSensorRepository.fetch_readings",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        203,
+        264
+      ],
+      "exported": true,
+      "signature": "BeApiSensorRepository.fetch_readings(\n        self,\n        start_time: datetime,\n        end_time: datetime,\n        point: MonitoringPoint,\n    ) -> dict[S...",
+      "description": "Pull 1-minute historical telemetry for the requested monitoring point from BE API.",
+      "usage": "data = repo.fetch_readings(start_dt, end_dt, point=\"titik-1\")",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "documented",
       "dynamic_calls": false
     },
     {
@@ -530,12 +662,12 @@
       "domain": "backend",
       "path": "backend/app/repositories/sensor_repository.py",
       "line_range": [
-        33,
-        119
+        267,
+        355
       ],
       "exported": true,
       "signature": "class CsvMockSensorRepository",
-      "description": "Phase 1 mock repository loading 1-minute sensor rows from a dedicated CSV file.",
+      "description": "Phase 1 / test-only mock repository loading 1-minute sensor rows from a CSV file.",
       "usage": "repo = CsvMockSensorRepository(Path(\"data/mock_sensor_readings.csv\"), scenario=\"healthy\")",
       "capabilities": [
         "database"
@@ -550,8 +682,8 @@
       "domain": "backend",
       "path": "backend/app/repositories/sensor_repository.py",
       "line_range": [
-        39,
-        46
+        273,
+        280
       ],
       "exported": false,
       "signature": "CsvMockSensorRepository.__init__(\n        self,\n        csv_path: str | Path,\n        scenario: MockScenario = \"healthy\",\n    ) -> None",
@@ -570,8 +702,8 @@
       "domain": "backend",
       "path": "backend/app/repositories/sensor_repository.py",
       "line_range": [
-        48,
-        71
+        282,
+        305
       ],
       "exported": false,
       "signature": "CsvMockSensorRepository._load_rows(self) -> list[tuple[int, dict[SensorParameter, float]]]",
@@ -591,13 +723,13 @@
       "domain": "backend",
       "path": "backend/app/repositories/sensor_repository.py",
       "line_range": [
-        73,
-        119
+        307,
+        355
       ],
       "exported": true,
-      "signature": "CsvMockSensorRepository.fetch_readings(\n        self,\n        start_time: datetime,\n        end_time: datetime,\n    ) -> dict[SensorParameter, list[SensorRea...",
+      "signature": "CsvMockSensorRepository.fetch_readings(\n        self,\n        start_time: datetime,\n        end_time: datetime,\n        point: MonitoringPoint = \"titik-1\",\n ...",
       "description": "Return mock sensor readings anchored to end_time within [start_time, end_time].",
-      "usage": "data = repo.fetch_readings(ref_time - timedelta(minutes=180), ref_time)",
+      "usage": "data = repo.fetch_readings(ref_time - timedelta(minutes=180), ref_time, \"titik-1\")",
       "capabilities": [
         "database",
         "date-time",
@@ -613,13 +745,13 @@
       "domain": "backend",
       "path": "backend/app/repositories/sensor_repository.py",
       "line_range": [
-        15,
-        30
+        89,
+        105
       ],
       "exported": true,
       "signature": "class SensorReadingRepository(Protocol)",
       "description": "Protocol abstracting historical sensor queries for swappable Phase 1/Phase 2 backends.",
-      "usage": "readings = repo.fetch_readings(start_time=start_dt, end_time=end_dt)",
+      "usage": "readings = repo.fetch_readings(start_time=start_dt, end_time=end_dt, point=\"titik-1\")",
       "capabilities": [
         "database"
       ],
@@ -633,19 +765,101 @@
       "domain": "backend",
       "path": "backend/app/repositories/sensor_repository.py",
       "line_range": [
-        21,
-        30
+        95,
+        105
       ],
       "exported": true,
-      "signature": "SensorReadingRepository.fetch_readings(\n        self,\n        start_time: datetime,\n        end_time: datetime,\n    ) -> dict[SensorParameter, list[SensorRea...",
+      "signature": "SensorReadingRepository.fetch_readings(\n        self,\n        start_time: datetime,\n        end_time: datetime,\n        point: MonitoringPoint,\n    ) -> dict...",
       "description": "Fetch historical pH, TDS, and turbidity readings within [start_time, end_time].",
-      "usage": "readings = repo.fetch_readings(start_dt, end_dt)",
+      "usage": "readings = repo.fetch_readings(start_dt, end_dt, point=\"titik-1\")",
       "capabilities": [
         "database",
         "date-time",
         "http-client"
       ],
       "doc_status": "documented",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::_append_bucket",
+      "kind": "function",
+      "name": "_append_bucket",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        68,
+        86
+      ],
+      "exported": false,
+      "signature": "_append_bucket(\n    result: dict[SensorParameter, list[SensorReading]],\n    param: SensorParameter,\n    bucket: Mapping[str, Any],\n) -> None",
+      "description": "Append a single BE telemetry bucket to result, skipping avg: null buckets.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::_format_utc_iso",
+      "kind": "function",
+      "name": "_format_utc_iso",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        36,
+        38
+      ],
+      "exported": false,
+      "signature": "_format_utc_iso(dt: datetime) -> str",
+      "description": "Format a datetime as an ISO-8601 UTC timestamp ending with 'Z'.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::_parse_utc_timestamp",
+      "kind": "function",
+      "name": "_parse_utc_timestamp",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        41,
+        52
+      ],
+      "exported": false,
+      "signature": "_parse_utc_timestamp(raw_ts: object) -> datetime | None",
+      "description": "Parse an ISO-8601 timestamp string into a timezone-aware UTC datetime.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "backend/app/repositories/sensor_repository.py::_resolve_parameter",
+      "kind": "function",
+      "name": "_resolve_parameter",
+      "domain": "backend",
+      "path": "backend/app/repositories/sensor_repository.py",
+      "line_range": [
+        55,
+        65
+      ],
+      "exported": false,
+      "signature": "_resolve_parameter(\n    metric: object,\n    device_id: object,\n    device_to_param: Mapping[str, SensorParameter],\n) -> SensorParameter | None",
+      "description": "Resolve internal SensorParameter from BE metric name or device ID.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
       "dynamic_calls": false
     },
     {
@@ -677,7 +891,7 @@
       "path": "backend/app/routes/analytics.py",
       "line_range": [
         1,
-        102
+        119
       ],
       "exported": true,
       "signature": "backend/app/routes/analytics.py",
@@ -697,13 +911,13 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        51,
-        65
+        62,
+        82
       ],
       "exported": true,
       "signature": "create_forecast(\n    payload: ForecastRequest,\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> ForecastResponse",
-      "description": "Forecast pH, TDS, and turbidity at reference_time + horizon_minutes (Phase 1: public).",
-      "usage": "POST /api/v1/forecast with {\"horizon_minutes\": 60}",
+      "description": "Forecast pH, TDS, and turbidity at reference_time + horizon_minutes for a point.",
+      "usage": "POST /api/v1/forecast with {\"horizon_minutes\": 60, \"point\": \"titik-1\"}",
       "capabilities": [
         "api-endpoint",
         "date-time"
@@ -718,8 +932,8 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        68,
-        85
+        85,
+        102
       ],
       "exported": true,
       "signature": "create_insights(\n    payload: InsightRequest,\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> InsightResponse",
@@ -738,13 +952,13 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        36,
-        48
+        39,
+        59
       ],
       "exported": true,
-      "signature": "get_recent_readings(\n    minutes: int = Query(default=60, ge=5, le=1080),\n    service: AnalyticsService = Depends(get_analytics_service),  # noqa: B008\n) -> ...",
-      "description": "Return recent pH, TDS, and turbidity readings for the temporary monitor dashboard.",
-      "usage": "GET /api/v1/readings/recent?minutes=60",
+      "signature": "get_recent_readings(\n    point: Annotated[\n        MonitoringPoint,\n        Query(\n            ...,\n            description=\"Monitoring point identifier (tit...",
+      "description": "Return recent pH, TDS, and turbidity readings for the requested monitoring point.",
+      "usage": "GET /api/v1/readings/recent?point=titik-1&minutes=60",
       "capabilities": [
         "api-endpoint"
       ],
@@ -758,8 +972,8 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        23,
-        33
+        26,
+        36
       ],
       "exported": true,
       "signature": "health_check() -> HealthResponse",
@@ -778,8 +992,8 @@
       "domain": "backend",
       "path": "backend/app/routes/analytics.py",
       "line_range": [
-        88,
-        100
+        105,
+        117
       ],
       "exported": true,
       "signature": "predict_lamp_power(payload: LampPowerRequest) -> LampPowerResponse",
@@ -820,7 +1034,7 @@
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
         1,
-        180
+        190
       ],
       "exported": true,
       "signature": "backend/app/schemas/analytics.py",
@@ -840,8 +1054,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        169,
-        179
+        179,
+        189
       ],
       "exported": true,
       "signature": "class ErrorResponse(BaseModel)",
@@ -861,13 +1075,13 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        29,
-        42
+        31,
+        48
       ],
       "exported": true,
       "signature": "class ForecastRequest(BaseModel)",
-      "description": "Strict request payload specifying forecast horizon in minutes (5 to 360).",
-      "usage": "ForecastRequest(horizon_minutes=60)",
+      "description": "Strict request payload specifying forecast horizon (5 to 360 min) and monitoring point.",
+      "usage": "ForecastRequest(horizon_minutes=60, point=\"titik-1\")",
       "capabilities": [
         "schema-validation"
       ],
@@ -881,8 +1095,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        103,
-        115
+        113,
+        125
       ],
       "exported": true,
       "signature": "class ForecastResponse(BaseModel)",
@@ -902,8 +1116,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        18,
-        26
+        20,
+        28
       ],
       "exported": true,
       "signature": "class HealthResponse(BaseModel)",
@@ -923,13 +1137,13 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        45,
-        83
+        51,
+        93
       ],
       "exported": true,
       "signature": "class InsightRequest(BaseModel)",
       "description": "Strict request payload for historical Gemini insights (current day or hourly range).",
-      "usage": "InsightRequest(mode=\"hour_range\", start_hour=8, end_hour=12)",
+      "usage": "InsightRequest(point=\"titik-1\", mode=\"hour_range\", start_hour=8, end_hour=12)",
       "capabilities": [
         "schema-validation"
       ],
@@ -943,8 +1157,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        70,
-        83
+        80,
+        93
       ],
       "exported": true,
       "signature": "InsightRequest.validate_hour_window(self) -> InsightRequest",
@@ -964,8 +1178,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        118,
-        135
+        128,
+        145
       ],
       "exported": true,
       "signature": "class InsightResponse(BaseModel)",
@@ -984,8 +1198,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        138,
-        151
+        148,
+        161
       ],
       "exported": true,
       "signature": "class LampPowerRequest(BaseModel)",
@@ -1004,8 +1218,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        154,
-        166
+        164,
+        176
       ],
       "exported": true,
       "signature": "class LampPowerResponse(BaseModel)",
@@ -1024,8 +1238,8 @@
       "domain": "backend",
       "path": "backend/app/schemas/analytics.py",
       "line_range": [
-        86,
-        100
+        96,
+        110
       ],
       "exported": true,
       "signature": "class SensorInsights(BaseModel)",
@@ -1064,7 +1278,7 @@
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
         1,
-        178
+        193
       ],
       "exported": true,
       "signature": "backend/app/services/analytics_service.py",
@@ -1083,8 +1297,8 @@
       "domain": "backend",
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
-        32,
-        176
+        37,
+        191
       ],
       "exported": true,
       "signature": "class AnalyticsService",
@@ -1104,8 +1318,8 @@
       "domain": "backend",
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
-        38,
-        46
+        43,
+        51
       ],
       "exported": false,
       "signature": "AnalyticsService.__init__(\n        self,\n        repository: SensorReadingRepository,\n        insight_generator: InsightGenerator | None = None,\n        cloc...",
@@ -1122,11 +1336,11 @@
       "domain": "backend",
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
-        48,
-        80
+        53,
+        87
       ],
       "exported": false,
-      "signature": "AnalyticsService._fetch_validate_and_forecast(\n        self,\n        horizon_minutes: int,\n    ) -> tuple[\n        datetime,\n        datetime,\n        dateti...",
+      "signature": "AnalyticsService._fetch_validate_and_forecast(\n        self,\n        horizon_minutes: int,\n        point: MonitoringPoint,\n    ) -> tuple[\n        datetime,\n...",
       "description": "Run fetch-first lookup, continuity validation, and Damped Holt's forecasting.",
       "usage": "",
       "capabilities": [
@@ -1144,13 +1358,13 @@
       "domain": "backend",
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
-        109,
-        123
+        119,
+        137
       ],
       "exported": true,
-      "signature": "AnalyticsService.generate_forecast(self, horizon_minutes: int) -> ForecastResponse",
+      "signature": "AnalyticsService.generate_forecast(\n        self,\n        horizon_minutes: int,\n        point: MonitoringPoint,\n    ) -> ForecastResponse",
       "description": "Fetch sensor history, validate continuity, and return target-time forecasts.",
-      "usage": "response = service.generate_forecast(horizon_minutes=60)",
+      "usage": "response = service.generate_forecast(horizon_minutes=60, point=\"titik-1\")",
       "capabilities": [
         "date-time",
         "http-client",
@@ -1166,8 +1380,8 @@
       "domain": "backend",
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
-        125,
-        176
+        139,
+        191
       ],
       "exported": true,
       "signature": "AnalyticsService.generate_insights(self, request: InsightRequest) -> InsightResponse",
@@ -1186,13 +1400,13 @@
       "domain": "backend",
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
-        82,
-        107
+        89,
+        117
       ],
       "exported": true,
-      "signature": "AnalyticsService.get_recent_readings(\n        self,\n        minutes: int = 60,\n    ) -> dict[str, object]",
-      "description": "Fetch recent raw readings for temporary dashboard monitoring.",
-      "usage": "recent = service.get_recent_readings(minutes=60)",
+      "signature": "AnalyticsService.get_recent_readings(\n        self,\n        point: MonitoringPoint,\n        minutes: int = 60,\n    ) -> dict[str, object]",
+      "description": "Fetch recent raw readings for a monitoring point.",
+      "usage": "recent = service.get_recent_readings(point=\"titik-1\", minutes=60)",
       "capabilities": [
         "http-client"
       ],
@@ -1206,8 +1420,8 @@
       "domain": "backend",
       "path": "backend/app/services/analytics_service.py",
       "line_range": [
-        27,
-        29
+        32,
+        34
       ],
       "exported": false,
       "signature": "_default_utc_now() -> datetime",
@@ -1917,7 +2131,7 @@
       "path": "tests/test_api.py",
       "line_range": [
         1,
-        217
+        253
       ],
       "exported": true,
       "signature": "tests/test_api.py",
@@ -2012,18 +2226,18 @@
       "dynamic_calls": false
     },
     {
-      "id": "tests/test_api.py::test_create_forecast_rejects_invalid_horizon_and_extra_fields",
+      "id": "tests/test_api.py::test_create_forecast_rejects_invalid_horizon_point_and_extra_fields",
       "kind": "function",
-      "name": "test_create_forecast_rejects_invalid_horizon_and_extra_fields",
+      "name": "test_create_forecast_rejects_invalid_horizon_point_and_extra_fields",
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        100,
-        112
+        103,
+        117
       ],
       "exported": true,
-      "signature": "test_create_forecast_rejects_invalid_horizon_and_extra_fields() -> None",
-      "description": "Verify horizons outside [5, 360] and forbidden extra fields return 422 VALIDATION_ERROR.",
+      "signature": "test_create_forecast_rejects_invalid_horizon_point_and_extra_fields() -> None",
+      "description": "Verify invalid horizon, missing/invalid point, and extra fields return 422.",
       "usage": "",
       "capabilities": [
         "http-client"
@@ -2038,8 +2252,8 @@
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        115,
-        124
+        120,
+        132
       ],
       "exported": true,
       "signature": "test_create_forecast_returns_exact_error_when_disconnected_or_sparse() -> None",
@@ -2059,7 +2273,7 @@
       "path": "tests/test_api.py",
       "line_range": [
         81,
-        97
+        100
       ],
       "exported": true,
       "signature": "test_create_forecast_success_across_min_mid_and_max_horizons() -> None",
@@ -2078,8 +2292,8 @@
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        127,
-        145
+        153,
+        174
       ],
       "exported": true,
       "signature": "test_create_insights_current_day_and_hour_range() -> None",
@@ -2098,8 +2312,8 @@
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        159,
-        170
+        191,
+        203
       ],
       "exported": true,
       "signature": "test_create_insights_rejects_invalid_hour_range() -> None",
@@ -2118,8 +2332,8 @@
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        173,
-        182
+        206,
+        218
       ],
       "exported": true,
       "signature": "test_create_insights_returns_503_when_gemini_api_key_missing() -> None",
@@ -2138,12 +2352,32 @@
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        148,
-        156
+        177,
+        188
       ],
       "exported": true,
       "signature": "test_create_insights_uses_available_data_when_sparse_or_disconnected() -> None",
       "description": "Verify POST /api/v1/insights still succeeds using available data when sparse/disconnected.",
+      "usage": "",
+      "capabilities": [
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_api.py::test_get_recent_readings_requires_valid_point",
+      "kind": "function",
+      "name": "test_get_recent_readings_requires_valid_point",
+      "domain": "tests",
+      "path": "tests/test_api.py",
+      "line_range": [
+        135,
+        150
+      ],
+      "exported": true,
+      "signature": "test_get_recent_readings_requires_valid_point() -> None",
+      "description": "Verify GET /api/v1/readings/recent accepts valid point and rejects missing/invalid point.",
       "usage": "",
       "capabilities": [
         "http-client"
@@ -2178,8 +2412,8 @@
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        185,
-        202
+        221,
+        238
       ],
       "exported": true,
       "signature": "test_predict_lamp_power_branching_boundaries() -> None",
@@ -2198,8 +2432,8 @@
       "domain": "tests",
       "path": "tests/test_api.py",
       "line_range": [
-        205,
-        216
+        241,
+        252
       ],
       "exported": true,
       "signature": "test_predict_lamp_power_rejects_invalid_inputs() -> None",
@@ -2208,6 +2442,155 @@
       "capabilities": [
         "http-client",
         "ui-component"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_be_repository.py",
+      "kind": "file",
+      "name": "test_be_repository.py",
+      "domain": "tests",
+      "path": "tests/test_be_repository.py",
+      "line_range": [
+        1,
+        225
+      ],
+      "exported": true,
+      "signature": "tests/test_be_repository.py",
+      "description": "Unit and integration tests for Phase 2 BeApiSensorRepository using mocked HTTP.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_be_repository.py::_build_series_payload",
+      "kind": "function",
+      "name": "_build_series_payload",
+      "domain": "tests",
+      "path": "tests/test_be_repository.py",
+      "line_range": [
+        27,
+        49
+      ],
+      "exported": false,
+      "signature": "_build_series_payload(\n    point: MonitoringPoint,\n    start_time: datetime,\n    minutes: int,\n    null_offsets: set[int] | None = None,\n) -> dict[str, object]",
+      "description": "Create a realistic BE /api/v1/telemetry/history response payload.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client",
+        "schema-validation"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http",
+      "kind": "function",
+      "name": "test_be_repository_end_to_end_forecast_success_with_mocked_http",
+      "domain": "tests",
+      "path": "tests/test_be_repository.py",
+      "line_range": [
+        148,
+        176
+      ],
+      "exported": true,
+      "signature": "test_be_repository_end_to_end_forecast_success_with_mocked_http() -> None",
+      "description": "Verify POST /api/v1/forecast succeeds end-to-end when BE returns continuous 1m buckets.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_be_repository.py::test_be_repository_sends_exact_query_params_headers_and_maps_readings",
+      "kind": "function",
+      "name": "test_be_repository_sends_exact_query_params_headers_and_maps_readings",
+      "domain": "tests",
+      "path": "tests/test_be_repository.py",
+      "line_range": [
+        52,
+        102
+      ],
+      "exported": true,
+      "signature": "test_be_repository_sends_exact_query_params_headers_and_maps_readings(\n    point: MonitoringPoint,\n    expected_device_ids: str,\n) -> None",
+      "description": "Verify BeApiSensorRepository sends 1 GET request with exact deviceIds, metrics, and key.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap",
+      "kind": "function",
+      "name": "test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap",
+      "domain": "tests",
+      "path": "tests/test_be_repository.py",
+      "line_range": [
+        105,
+        145
+      ],
+      "exported": true,
+      "signature": "test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap() -> None",
+      "description": "Verify avg: null buckets are skipped without interpolation so gaps trigger 422.",
+      "usage": "",
+      "capabilities": [
+        "database"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key",
+      "kind": "function",
+      "name": "test_be_repository_upstream_errors_return_503_without_leaking_api_key",
+      "domain": "tests",
+      "path": "tests/test_be_repository.py",
+      "line_range": [
+        179,
+        213
+      ],
+      "exported": true,
+      "signature": "test_be_repository_upstream_errors_return_503_without_leaking_api_key() -> None",
+      "description": "Verify BE HTTP errors, timeouts, and missing URL raise 503 safely without leaking key.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "date-time",
+        "http-client"
+      ],
+      "doc_status": "missing_usage",
+      "dynamic_calls": false
+    },
+    {
+      "id": "tests/test_be_repository.py::test_get_sensor_repository_returns_be_api_repository_from_settings",
+      "kind": "function",
+      "name": "test_get_sensor_repository_returns_be_api_repository_from_settings",
+      "domain": "tests",
+      "path": "tests/test_be_repository.py",
+      "line_range": [
+        216,
+        224
+      ],
+      "exported": true,
+      "signature": "test_get_sensor_repository_returns_be_api_repository_from_settings() -> None",
+      "description": "Verify production DI provider returns BeApiSensorRepository configured from Settings.",
+      "usage": "",
+      "capabilities": [
+        "database",
+        "http-client",
+        "state-management"
       ],
       "doc_status": "missing_usage",
       "dynamic_calls": false
@@ -2539,7 +2922,7 @@
     },
     {
       "from": "backend/app/dependencies.py::get_sensor_repository",
-      "to": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository",
       "type": "calls"
     },
     {
@@ -2579,8 +2962,43 @@
     },
     {
       "from": "backend/app/repositories/sensor_repository.py",
+      "to": "backend/app/exceptions.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py",
       "to": "model/app/types.py",
       "type": "imports"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository._parse_payload",
+      "to": "backend/app/repositories/sensor_repository.py::_append_bucket",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository._parse_payload",
+      "to": "backend/app/repositories/sensor_repository.py::_resolve_parameter",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings",
+      "to": "backend/app/exceptions.py::TelemetryUpstreamError",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository._parse_payload",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings",
+      "to": "backend/app/repositories/sensor_repository.py::_format_utc_iso",
+      "type": "calls"
     },
     {
       "from": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.fetch_readings",
@@ -2589,6 +3007,16 @@
     },
     {
       "from": "backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.fetch_readings",
+      "to": "model/app/types.py::SensorReading",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::_append_bucket",
+      "to": "backend/app/repositories/sensor_repository.py::_parse_utc_timestamp",
+      "type": "calls"
+    },
+    {
+      "from": "backend/app/repositories/sensor_repository.py::_append_bucket",
       "to": "model/app/types.py::SensorReading",
       "type": "calls"
     },
@@ -3013,7 +3441,7 @@
       "type": "calls"
     },
     {
-      "from": "tests/test_api.py::test_create_forecast_rejects_invalid_horizon_and_extra_fields",
+      "from": "tests/test_api.py::test_create_forecast_rejects_invalid_horizon_point_and_extra_fields",
       "to": "tests/test_api.py::_build_client",
       "type": "calls"
     },
@@ -3068,6 +3496,11 @@
       "type": "calls"
     },
     {
+      "from": "tests/test_api.py::test_get_recent_readings_requires_valid_point",
+      "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
       "from": "tests/test_api.py::test_health_check_returns_ok",
       "to": "tests/test_api.py::_build_client",
       "type": "calls"
@@ -3080,6 +3513,131 @@
     {
       "from": "tests/test_api.py::test_predict_lamp_power_rejects_invalid_inputs",
       "to": "tests/test_api.py::_build_client",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "backend/app/config.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "backend/app/dependencies.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "backend/app/exceptions.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "backend/app/main.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "backend/app/repositories/sensor_repository.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "backend/app/schemas/analytics.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "backend/app/services/analytics_service.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py",
+      "to": "model/app/types.py",
+      "type": "imports"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http",
+      "to": "backend/app/main.py::create_app",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http",
+      "to": "tests/test_be_repository.py::_build_series_payload",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_sends_exact_query_params_headers_and_maps_readings",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_sends_exact_query_params_headers_and_maps_readings",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap",
+      "to": "backend/app/main.py::create_app",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap",
+      "to": "tests/test_be_repository.py::_build_series_payload",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key",
+      "to": "backend/app/main.py::create_app",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key",
+      "to": "backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key",
+      "to": "backend/app/services/analytics_service.py::AnalyticsService",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_get_sensor_repository_returns_be_api_repository_from_settings",
+      "to": "backend/app/config.py::Settings",
+      "type": "calls"
+    },
+    {
+      "from": "tests/test_be_repository.py::test_get_sensor_repository_returns_be_api_repository_from_settings",
+      "to": "backend/app/dependencies.py::get_sensor_repository",
       "type": "calls"
     },
     {

@@ -6,7 +6,7 @@
 
 ## `backend/app/services/analytics_service.py`
 
-### `AnalyticsService` (class, L32-L176)
+### `AnalyticsService` (class, L37-L191)
 - **ID:** `backend/app/services/analytics_service.py::AnalyticsService`
 - **Signature:** `class AnalyticsService`
 - **Description:** Coordinates repository fetches, model validation/forecasting, and Gemini insights.
@@ -14,26 +14,34 @@
 - **Uses:** _None_
 - **Used By:**
   - `calls` -> `tests/test_api.py::_build_client`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key`
   - `calls` -> `backend/app/dependencies.py::get_analytics_service`
 
-### `AnalyticsService.get_recent_readings` (function, L82-L107)
+### `AnalyticsService.get_recent_readings` (function, L89-L117)
 - **ID:** `backend/app/services/analytics_service.py::AnalyticsService.get_recent_readings`
 - **Signature:** `AnalyticsService.get_recent_readings(
         self,
+        point: MonitoringPoint,
         minutes: int = 60,
     ) -> dict[str, object]`
-- **Description:** Fetch recent raw readings for temporary dashboard monitoring.
-- **Usage:** `recent = service.get_recent_readings(minutes=60)`
+- **Description:** Fetch recent raw readings for a monitoring point.
+- **Usage:** `recent = service.get_recent_readings(point="titik-1", minutes=60)`
 - **Uses:**
   - `calls` -> `model/app/validation.py::ceil_to_minute`
 - **Used By:**
   - `calls` -> `backend/app/routes/analytics.py::get_recent_readings`
 
-### `AnalyticsService.generate_forecast` (function, L109-L123)
+### `AnalyticsService.generate_forecast` (function, L119-L137)
 - **ID:** `backend/app/services/analytics_service.py::AnalyticsService.generate_forecast`
-- **Signature:** `AnalyticsService.generate_forecast(self, horizon_minutes: int) -> ForecastResponse`
+- **Signature:** `AnalyticsService.generate_forecast(
+        self,
+        horizon_minutes: int,
+        point: MonitoringPoint,
+    ) -> ForecastResponse`
 - **Description:** Fetch sensor history, validate continuity, and return target-time forecasts.
-- **Usage:** `response = service.generate_forecast(horizon_minutes=60)`
+- **Usage:** `response = service.generate_forecast(horizon_minutes=60, point="titik-1")`
 - **Uses:**
   - `calls` -> `backend/app/schemas/analytics.py::ForecastResponse`
   - `validates_with` -> `backend/app/schemas/analytics.py::ForecastResponse`
@@ -41,7 +49,7 @@
 - **Used By:**
   - `calls` -> `backend/app/routes/analytics.py::create_forecast`
 
-### `AnalyticsService.generate_insights` (function, L125-L176)
+### `AnalyticsService.generate_insights` (function, L139-L191)
 - **ID:** `backend/app/services/analytics_service.py::AnalyticsService.generate_insights`
 - **Signature:** `AnalyticsService.generate_insights(self, request: InsightRequest) -> InsightResponse`
 - **Description:** Fetch historical data for current_day or hour_range and gather Gemini insights. Uses whatever valid data is available in the window without failing on gaps.

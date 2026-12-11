@@ -2,49 +2,82 @@
 # Domain Map: backend/repositories
 
 - **Root:** `backend/app/repositories`
-- **Symbols:** 4
+- **Symbols:** 6
 
 ## `backend/app/repositories/sensor_repository.py`
 
-### `SensorReadingRepository` (class, L15-L30)
+### `SensorReadingRepository` (class, L89-L105)
 - **ID:** `backend/app/repositories/sensor_repository.py::SensorReadingRepository`
 - **Signature:** `class SensorReadingRepository(Protocol)`
 - **Description:** Protocol abstracting historical sensor queries for swappable Phase 1/Phase 2 backends.
-- **Usage:** `readings = repo.fetch_readings(start_time=start_dt, end_time=end_dt)`
+- **Usage:** `readings = repo.fetch_readings(start_time=start_dt, end_time=end_dt, point="titik-1")`
 - **Uses:** _None_
 - **Used By:** _None_
 
-### `SensorReadingRepository.fetch_readings` (function, L21-L30)
+### `SensorReadingRepository.fetch_readings` (function, L95-L105)
 - **ID:** `backend/app/repositories/sensor_repository.py::SensorReadingRepository.fetch_readings`
 - **Signature:** `SensorReadingRepository.fetch_readings(
         self,
         start_time: datetime,
         end_time: datetime,
-    ) -> dict[SensorParameter, list[SensorRea...`
+        point: MonitoringPoint,
+    ) -> dict...`
 - **Description:** Fetch historical pH, TDS, and turbidity readings within [start_time, end_time].
-- **Usage:** `readings = repo.fetch_readings(start_dt, end_dt)`
+- **Usage:** `readings = repo.fetch_readings(start_dt, end_dt, point="titik-1")`
 - **Uses:** _None_
 - **Used By:** _None_
 
-### `CsvMockSensorRepository` (class, L33-L119)
+### `BeApiSensorRepository` (class, L108-L264)
+- **ID:** `backend/app/repositories/sensor_repository.py::BeApiSensorRepository`
+- **Signature:** `class BeApiSensorRepository`
+- **Description:** Phase 2 production repository pulling 1-minute telemetry history from BE REST API.
+- **Usage:** `repo = BeApiSensorRepository(base_url="https://be.example.com", api_key="...")`
+- **Uses:** _None_
+- **Used By:**
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_sends_exact_query_params_headers_and_maps_readings`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key`
+  - `calls` -> `backend/app/dependencies.py::get_sensor_repository`
+
+### `BeApiSensorRepository.fetch_readings` (function, L203-L264)
+- **ID:** `backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings`
+- **Signature:** `BeApiSensorRepository.fetch_readings(
+        self,
+        start_time: datetime,
+        end_time: datetime,
+        point: MonitoringPoint,
+    ) -> dict[S...`
+- **Description:** Pull 1-minute historical telemetry for the requested monitoring point from BE API.
+- **Usage:** `data = repo.fetch_readings(start_dt, end_dt, point="titik-1")`
+- **Uses:**
+  - `calls` -> `backend/app/exceptions.py::TelemetryUpstreamError`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository._parse_payload`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::_format_utc_iso`
+- **Used By:**
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_sends_exact_query_params_headers_and_maps_readings`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key`
+
+### `CsvMockSensorRepository` (class, L267-L355)
 - **ID:** `backend/app/repositories/sensor_repository.py::CsvMockSensorRepository`
 - **Signature:** `class CsvMockSensorRepository`
-- **Description:** Phase 1 mock repository loading 1-minute sensor rows from a dedicated CSV file.
+- **Description:** Phase 1 / test-only mock repository loading 1-minute sensor rows from a CSV file.
 - **Usage:** `repo = CsvMockSensorRepository(Path("data/mock_sensor_readings.csv"), scenario="healthy")`
 - **Uses:** _None_
 - **Used By:**
   - `calls` -> `tests/test_api.py::_build_client`
-  - `calls` -> `backend/app/dependencies.py::get_sensor_repository`
 
-### `CsvMockSensorRepository.fetch_readings` (function, L73-L119)
+### `CsvMockSensorRepository.fetch_readings` (function, L307-L355)
 - **ID:** `backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.fetch_readings`
 - **Signature:** `CsvMockSensorRepository.fetch_readings(
         self,
         start_time: datetime,
         end_time: datetime,
-    ) -> dict[SensorParameter, list[SensorRea...`
+        point: MonitoringPoint = "titik-1",
+ ...`
 - **Description:** Return mock sensor readings anchored to end_time within [start_time, end_time].
-- **Usage:** `data = repo.fetch_readings(ref_time - timedelta(minutes=180), ref_time)`
+- **Usage:** `data = repo.fetch_readings(ref_time - timedelta(minutes=180), ref_time, "titik-1")`
 - **Uses:**
   - `calls` -> `model/app/types.py::SensorReading`
   - `calls` -> `backend/app/repositories/sensor_repository.py::CsvMockSensorRepository._load_rows`

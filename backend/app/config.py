@@ -22,6 +22,19 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    be_api_url: str = Field(
+        default="",
+        description="Base URL of the BE REST API for historical telemetry.",
+    )
+    be_api_key: SecretStr = Field(
+        default=SecretStr(""),
+        description="Inter-service X-API-Key issued by BE for telemetry requests.",
+    )
+    be_timeout_seconds: float = Field(
+        default=15.0,
+        gt=0.0,
+        description="HTTP timeout in seconds for BE telemetry API requests.",
+    )
     gemini_api_key: SecretStr = Field(
         default=SecretStr(""),
         description="Google AI Studio Gemini Developer API key.",
@@ -38,14 +51,6 @@ class Settings(BaseSettings):
     gemini_language: Literal["en", "id"] = Field(
         default="id",
         description="Natural-language output locale for generated sensor insights.",
-    )
-    mock_data_path: str = Field(
-        default="data/mock_sensor_readings.csv",
-        description="Path to the Phase 1 dedicated mock sensor CSV file.",
-    )
-    mock_scenario: Literal["healthy", "disconnected", "sparse"] = Field(
-        default="healthy",
-        description="Mock sensor data scenario mode for Phase 1 testing.",
     )
     app_env: Literal["development", "production"] = Field(
         default="development",

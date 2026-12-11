@@ -6,7 +6,7 @@
 
 ## `backend/app/schemas/analytics.py`
 
-### `HealthResponse` (schema, L18-L26)
+### `HealthResponse` (schema, L20-L28)
 - **ID:** `backend/app/schemas/analytics.py::HealthResponse`
 - **Signature:** `class HealthResponse(BaseModel)`
 - **Description:** Health check response payload confirming API liveness.
@@ -16,27 +16,27 @@
   - `calls` -> `backend/app/routes/analytics.py::health_check`
   - `validates_with` -> `backend/app/routes/analytics.py::health_check`
 
-### `ForecastRequest` (schema, L29-L42)
+### `ForecastRequest` (schema, L31-L48)
 - **ID:** `backend/app/schemas/analytics.py::ForecastRequest`
 - **Signature:** `class ForecastRequest(BaseModel)`
-- **Description:** Strict request payload specifying forecast horizon in minutes (5 to 360).
-- **Usage:** `ForecastRequest(horizon_minutes=60)`
+- **Description:** Strict request payload specifying forecast horizon (5 to 360 min) and monitoring point.
+- **Usage:** `ForecastRequest(horizon_minutes=60, point="titik-1")`
 - **Uses:** _None_
 - **Used By:**
   - `validates_with` -> `backend/app/routes/analytics.py::create_forecast`
 
-### `InsightRequest` (schema, L45-L83)
+### `InsightRequest` (schema, L51-L93)
 - **ID:** `backend/app/schemas/analytics.py::InsightRequest`
 - **Signature:** `class InsightRequest(BaseModel)`
 - **Description:** Strict request payload for historical Gemini insights (current day or hourly range).
-- **Usage:** `InsightRequest(mode="hour_range", start_hour=8, end_hour=12)`
+- **Usage:** `InsightRequest(point="titik-1", mode="hour_range", start_hour=8, end_hour=12)`
 - **Uses:** _None_
 - **Used By:**
   - `validates_with` -> `backend/app/routes/analytics.py::create_insights`
   - `validates_with` -> `backend/app/services/analytics_service.py::AnalyticsService.generate_insights`
   - `validates_with` -> `backend/app/schemas/analytics.py::InsightRequest.validate_hour_window`
 
-### `InsightRequest.validate_hour_window` (function, L70-L83)
+### `InsightRequest.validate_hour_window` (function, L80-L93)
 - **ID:** `backend/app/schemas/analytics.py::InsightRequest.validate_hour_window`
 - **Signature:** `InsightRequest.validate_hour_window(self) -> InsightRequest`
 - **Description:** Ensure hour_range specifies start_hour < end_hour and current_day omits hours.
@@ -45,7 +45,7 @@
   - `validates_with` -> `backend/app/schemas/analytics.py::InsightRequest`
 - **Used By:** _None_
 
-### `SensorInsights` (schema, L86-L100)
+### `SensorInsights` (schema, L96-L110)
 - **ID:** `backend/app/schemas/analytics.py::SensorInsights`
 - **Signature:** `class SensorInsights(BaseModel)`
 - **Description:** Per-sensor natural-language insight paragraphs returned by Gemini API.
@@ -58,7 +58,7 @@
   - `validates_with` -> `backend/app/services/insight_generator.py::InsightGenerator.generate_insights`
   - `validates_with` -> `backend/app/services/insight_generator.py::format_insight_paragraphs`
 
-### `ForecastResponse` (schema, L103-L115)
+### `ForecastResponse` (schema, L113-L125)
 - **ID:** `backend/app/schemas/analytics.py::ForecastResponse`
 - **Signature:** `class ForecastResponse(BaseModel)`
 - **Description:** Forecast response containing single target-time predictions for pH, TDS, and turbidity.
@@ -69,7 +69,7 @@
   - `validates_with` -> `backend/app/routes/analytics.py::create_forecast`
   - `validates_with` -> `backend/app/services/analytics_service.py::AnalyticsService.generate_forecast`
 
-### `InsightResponse` (schema, L118-L135)
+### `InsightResponse` (schema, L128-L145)
 - **ID:** `backend/app/schemas/analytics.py::InsightResponse`
 - **Signature:** `class InsightResponse(BaseModel)`
 - **Description:** Historical Gemini natural-language insight response per sensor using available data.
@@ -80,7 +80,7 @@
   - `validates_with` -> `backend/app/routes/analytics.py::create_insights`
   - `validates_with` -> `backend/app/services/analytics_service.py::AnalyticsService.generate_insights`
 
-### `LampPowerRequest` (schema, L138-L151)
+### `LampPowerRequest` (schema, L148-L161)
 - **ID:** `backend/app/schemas/analytics.py::LampPowerRequest`
 - **Signature:** `class LampPowerRequest(BaseModel)`
 - **Description:** Strict request payload for predicting lamp_power from illuminance (lux).
@@ -89,7 +89,7 @@
 - **Used By:**
   - `validates_with` -> `backend/app/routes/analytics.py::predict_lamp_power`
 
-### `LampPowerResponse` (schema, L154-L166)
+### `LampPowerResponse` (schema, L164-L176)
 - **ID:** `backend/app/schemas/analytics.py::LampPowerResponse`
 - **Signature:** `class LampPowerResponse(BaseModel)`
 - **Description:** Predicted lamp_power in watts (float) from rule-based illuminance branching.
@@ -99,7 +99,7 @@
   - `calls` -> `backend/app/routes/analytics.py::predict_lamp_power`
   - `validates_with` -> `backend/app/routes/analytics.py::predict_lamp_power`
 
-### `ErrorResponse` (schema, L169-L179)
+### `ErrorResponse` (schema, L179-L189)
 - **ID:** `backend/app/schemas/analytics.py::ErrorResponse`
 - **Signature:** `class ErrorResponse(BaseModel)`
 - **Description:** Unified non-2xx API error envelope matching .harness/infra/contracts.md.

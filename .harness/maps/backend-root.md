@@ -2,23 +2,24 @@
 # Domain Map: backend/root
 
 - **Root:** `backend/app`
-- **Symbols:** 7
+- **Symbols:** 8
 
 ## `backend/app/config.py`
 
-### `Settings` (schema, L12-L57)
+### `Settings` (schema, L12-L62)
 - **ID:** `backend/app/config.py::Settings`
 - **Signature:** `class Settings(BaseSettings)`
 - **Description:** Typed runtime settings loaded from environment variables and .env file.
 - **Usage:** `settings = get_settings()`
 - **Uses:** _None_
 - **Used By:**
+  - `calls` -> `tests/test_be_repository.py::test_get_sensor_repository_returns_be_api_repository_from_settings`
   - `validates_with` -> `backend/app/dependencies.py::get_insight_generator`
   - `validates_with` -> `backend/app/dependencies.py::get_sensor_repository`
   - `calls` -> `backend/app/config.py::get_settings`
   - `validates_with` -> `backend/app/config.py::get_settings`
 
-### `get_settings` (function, L60-L66)
+### `get_settings` (function, L65-L71)
 - **ID:** `backend/app/config.py::get_settings`
 - **Signature:** `get_settings() -> Settings`
 - **Description:** Return the cached Settings singleton loaded from environment and .env.
@@ -31,19 +32,20 @@
 
 ## `backend/app/dependencies.py`
 
-### `get_sensor_repository` (function, L19-L29)
+### `get_sensor_repository` (function, L19-L30)
 - **ID:** `backend/app/dependencies.py::get_sensor_repository`
 - **Signature:** `get_sensor_repository(
     settings: Settings = Depends(get_settings),  # noqa: B008
 ) -> SensorReadingRepository`
-- **Description:** Provide the configured Phase 1 CSV-backed mock sensor reading repository.
+- **Description:** Provide the configured Phase 2 BE REST API sensor reading repository.
 - **Usage:** `Used internally via FastAPI Depends(get_sensor_repository).`
 - **Uses:**
-  - `calls` -> `backend/app/repositories/sensor_repository.py::CsvMockSensorRepository`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository`
   - `validates_with` -> `backend/app/config.py::Settings`
-- **Used By:** _None_
+- **Used By:**
+  - `calls` -> `tests/test_be_repository.py::test_get_sensor_repository_returns_be_api_repository_from_settings`
 
-### `get_insight_generator` (function, L32-L44)
+### `get_insight_generator` (function, L33-L45)
 - **ID:** `backend/app/dependencies.py::get_insight_generator`
 - **Signature:** `get_insight_generator(
     settings: Settings = Depends(get_settings),  # noqa: B008
@@ -55,7 +57,7 @@
   - `validates_with` -> `backend/app/config.py::Settings`
 - **Used By:** _None_
 
-### `get_analytics_service` (function, L47-L58)
+### `get_analytics_service` (function, L48-L59)
 - **ID:** `backend/app/dependencies.py::get_analytics_service`
 - **Signature:** `get_analytics_service(
     repository: SensorReadingRepository = Depends(get_sensor_repository),  # noqa: B008
@@ -78,9 +80,18 @@
   - `calls` -> `backend/app/services/analytics_service.py::AnalyticsService.generate_insights`
   - `calls` -> `backend/app/services/insight_generator.py::GeminiInsightGenerator.generate_insights`
 
+### `TelemetryUpstreamError` (class, L24-L37)
+- **ID:** `backend/app/exceptions.py::TelemetryUpstreamError`
+- **Signature:** `class TelemetryUpstreamError(Exception)`
+- **Description:** Raised when the BE telemetry REST API is unconfigured, times out, or returns an error.
+- **Usage:** `raise TelemetryUpstreamError("BE telemetry API unavailable")`
+- **Uses:** _None_
+- **Used By:**
+  - `calls` -> `backend/app/repositories/sensor_repository.py::BeApiSensorRepository.fetch_readings`
+
 ## `backend/app/main.py`
 
-### `create_app` (function, L21-L108) [DYNAMIC CALLS]
+### `create_app` (function, L21-L124) [DYNAMIC CALLS]
 - **ID:** `backend/app/main.py::create_app`
 - **Signature:** `create_app() -> FastAPI`
 - **Description:** Create and configure the FastAPI application with routes and error handlers.
@@ -89,3 +100,6 @@
   - `calls` -> `backend/app/config.py::get_settings`
 - **Used By:**
   - `calls` -> `tests/test_api.py::_build_client`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_end_to_end_forecast_success_with_mocked_http`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_skips_null_avg_buckets_and_forecast_returns_422_on_gap`
+  - `calls` -> `tests/test_be_repository.py::test_be_repository_upstream_errors_return_503_without_leaking_api_key`

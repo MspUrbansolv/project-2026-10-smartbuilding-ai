@@ -6,7 +6,7 @@ from fastapi import Depends
 
 from backend.app.config import Settings, get_settings
 from backend.app.repositories.sensor_repository import (
-    CsvMockSensorRepository,
+    BeApiSensorRepository,
     SensorReadingRepository,
 )
 from backend.app.services.analytics_service import AnalyticsService
@@ -19,13 +19,14 @@ from backend.app.services.insight_generator import (
 def get_sensor_repository(
     settings: Settings = Depends(get_settings),  # noqa: B008
 ) -> SensorReadingRepository:
-    """Provide the configured Phase 1 CSV-backed mock sensor reading repository.
+    """Provide the configured Phase 2 BE REST API sensor reading repository.
 
     Usage: Used internally via FastAPI Depends(get_sensor_repository).
     """
-    return CsvMockSensorRepository(
-        csv_path=settings.mock_data_path,
-        scenario=settings.mock_scenario,
+    return BeApiSensorRepository(
+        base_url=settings.be_api_url,
+        api_key=settings.be_api_key.get_secret_value(),
+        timeout_seconds=settings.be_timeout_seconds,
     )
 
 

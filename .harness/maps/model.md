@@ -103,6 +103,7 @@
 - **Uses:** _None_
 - **Used By:**
   - `calls` -> `backend/app/repositories/sensor_repository.py::CsvMockSensorRepository.fetch_readings`
+  - `calls` -> `backend/app/repositories/sensor_repository.py::_append_bucket`
   - `calls` -> `tests/test_model_analytics.py::_make_series`
   - `calls` -> `tests/test_model_analytics.py::test_validate_rejects_stale_tail_and_out_of_bounds`
 

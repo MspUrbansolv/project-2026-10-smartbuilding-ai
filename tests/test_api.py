@@ -82,7 +82,10 @@ def test_create_forecast_success_across_min_mid_and_max_horizons() -> None:
     """Verify POST /api/v1/forecast supports 5, 60, and 360 min using the dedicated CSV file."""
     client = _build_client(scenario="healthy")
     for horizon in (5, 60, 360):
-        response = client.post("/api/v1/forecast", json={"horizon_minutes": horizon})
+        response = client.post(
+            "/api/v1/forecast",
+            json={"horizon_minutes": horizon, "point": "titik-1"},
+        )
         assert response.status_code == 200
         body = response.json()
         assert body["horizon_minutes"] == horizon
@@ -97,14 +100,16 @@ def test_create_forecast_success_across_min_mid_and_max_horizons() -> None:
             assert pred["input_points"] >= 3 * horizon
 
 
-def test_create_forecast_rejects_invalid_horizon_and_extra_fields() -> None:
-    """Verify horizons outside [5, 360] and forbidden extra fields return 422 VALIDATION_ERROR."""
+def test_create_forecast_rejects_invalid_horizon_point_and_extra_fields() -> None:
+    """Verify invalid horizon, missing/invalid point, and extra fields return 422."""
     client = _build_client()
     for bad_payload in (
-        {"horizon_minutes": 4},
-        {"horizon_minutes": 361},
-        {"horizon_minutes": 60, "domain": "clean_water"},
-        {"horizon_minutes": 60, "zone_id": "zone-A"},
+        {"horizon_minutes": 4, "point": "titik-1"},
+        {"horizon_minutes": 361, "point": "titik-1"},
+        {"horizon_minutes": 60},
+        {"horizon_minutes": 60, "point": "titik-99"},
+        {"horizon_minutes": 60, "point": "titik-1", "domain": "clean_water"},
+        {"horizon_minutes": 60, "point": "titik-1", "zone_id": "zone-A"},
     ):
         response = client.post("/api/v1/forecast", json=bad_payload)
         assert response.status_code == 422
@@ -116,7 +121,10 @@ def test_create_forecast_returns_exact_error_when_disconnected_or_sparse() -> No
     """Verify disconnected and sparse mock scenarios return 422 'Not enough data / disconnected'."""
     for scenario in ("disconnected", "sparse"):
         client = _build_client(scenario=scenario)
-        response = client.post("/api/v1/forecast", json={"horizon_minutes": 60})
+        response = client.post(
+            "/api/v1/forecast",
+            json={"horizon_minutes": 60, "point": "inlet"},
+        )
         assert response.status_code == 422
         body = response.json()
         assert body["code"] == "INSUFFICIENT_OR_DISCONNECTED_DATA"
@@ -124,12 +132,33 @@ def test_create_forecast_returns_exact_error_when_disconnected_or_sparse() -> No
         assert set(body["details"]["failed_parameters"].keys()) == {"ph", "tds", "turbidity"}
 
 
+def test_get_recent_readings_requires_valid_point() -> None:
+    """Verify GET /api/v1/readings/recent accepts valid point and rejects missing/invalid point."""
+    client = _build_client(scenario="healthy")
+    ok_res = client.get("/api/v1/readings/recent", params={"point": "outlet", "minutes": 15})
+    assert ok_res.status_code == 200
+    body = ok_res.json()
+    assert body["point"] == "outlet"
+    assert set(body["sensors"].keys()) == {"ph", "tds", "turbidity"}
+
+    missing_res = client.get("/api/v1/readings/recent", params={"minutes": 15})
+    assert missing_res.status_code == 422
+    assert missing_res.json()["code"] == "VALIDATION_ERROR"
+
+    invalid_res = client.get("/api/v1/readings/recent", params={"point": "unknown"})
+    assert invalid_res.status_code == 422
+    assert invalid_res.json()["code"] == "VALIDATION_ERROR"
+
+
 def test_create_insights_current_day_and_hour_range() -> None:
     """Verify POST /api/v1/insights supports current_day and hour_range with 3 paragraphs."""
     stub = StubInsightGenerator()
     client = _build_client(scenario="healthy", insight_generator=stub)
 
-    res_day = client.post("/api/v1/insights", json={"mode": "current_day"})
+    res_day = client.post(
+        "/api/v1/insights",
+        json={"point": "titik-2", "mode": "current_day"},
+    )
     assert res_day.status_code == 200
     body_day = res_day.json()
     assert body_day["mode"] == "current_day"
@@ -137,7 +166,7 @@ def test_create_insights_current_day_and_hour_range() -> None:
 
     res_range = client.post(
         "/api/v1/insights",
-        json={"mode": "hour_range", "start_hour": 2, "end_hour": 6},
+        json={"point": "titik-2", "mode": "hour_range", "start_hour": 2, "end_hour": 6},
     )
     assert res_range.status_code == 200
     body_range = res_range.json()
@@ -150,7 +179,10 @@ def test_create_insights_uses_available_data_when_sparse_or_disconnected() -> No
     for scenario in ("sparse", "disconnected"):
         stub = StubInsightGenerator()
         client = _build_client(scenario=scenario, insight_generator=stub)
-        response = client.post("/api/v1/insights", json={"mode": "current_day"})
+        response = client.post(
+            "/api/v1/insights",
+            json={"point": "titik-3", "mode": "current_day"},
+        )
         assert response.status_code == 200
         assert stub.call_count == 1
         assert len(response.json()["insight"].split("\n\n")) == 3
@@ -161,9 +193,10 @@ def test_create_insights_rejects_invalid_hour_range() -> None:
     stub = StubInsightGenerator()
     client = _build_client(scenario="healthy", insight_generator=stub)
     for bad in (
-        {"mode": "hour_range", "start_hour": 12, "end_hour": 8},
-        {"mode": "hour_range", "start_hour": 5},
-        {"mode": "current_day", "start_hour": 1, "end_hour": 2},
+        {"point": "titik-1", "mode": "hour_range", "start_hour": 12, "end_hour": 8},
+        {"point": "titik-1", "mode": "hour_range", "start_hour": 5},
+        {"point": "titik-1", "mode": "current_day", "start_hour": 1, "end_hour": 2},
+        {"mode": "current_day"},
     ):
         response = client.post("/api/v1/insights", json=bad)
         assert response.status_code == 422
@@ -175,7 +208,10 @@ def test_create_insights_returns_503_when_gemini_api_key_missing() -> None:
     real_gen_no_key = GeminiInsightGenerator(api_key="")
     client = _build_client(scenario="healthy", insight_generator=real_gen_no_key)
 
-    response = client.post("/api/v1/insights", json={"mode": "current_day"})
+    response = client.post(
+        "/api/v1/insights",
+        json={"point": "titik-1", "mode": "current_day"},
+    )
     assert response.status_code == 503
     body = response.json()
     assert body["code"] == "LLM_INSIGHT_UNAVAILABLE"

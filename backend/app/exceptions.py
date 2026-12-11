@@ -20,3 +20,19 @@ class InsightGenerationError(Exception):
         self.message = message
         self.details = details
 
+
+class TelemetryUpstreamError(Exception):
+    """Raised when the BE telemetry REST API is unconfigured, times out, or returns an error.
+
+    Usage: raise TelemetryUpstreamError("BE telemetry API unavailable")
+    """
+
+    def __init__(
+        self,
+        message: str = "Unable to fetch historical telemetry from BE API",
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.message = message
+        self.details = details
+
